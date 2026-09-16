@@ -40,6 +40,11 @@ function App() {
           path="/perfil"
           element={<ComingSoon title="Perfil" />}
         />
+
+        <Route
+          path="/feed"
+          element={<ComingSoon title="Feed de Ofertas" />}
+        />
       </Route>
     </Routes>
   );
