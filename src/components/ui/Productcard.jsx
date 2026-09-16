@@ -7,6 +7,10 @@ function ProductCard({ product }) {
 
   const savings = product.oldPrice - product.price;
 
+  function openProduct() {
+    navigate(`/produto/${product.id}`);
+  }
+
   return (
     <article className="product-card">
       <div className="product-image-area">
@@ -63,9 +67,9 @@ function ProductCard({ product }) {
         )}
 
         <button
-          type="button"
           className="view-product-button"
-          onClick={() => navigate(`/produto/${product.id}`)}
+          type="button"
+          onClick={openProduct}
         >
           Ver produto
         </button>

@@ -11,6 +11,7 @@ export const products = [
     reviews: 2341,
     freeShipping: true,
     image: "/products/fone-jbl.png",
+    featured: true,
   },
   {
     id: 2,
@@ -24,6 +25,7 @@ export const products = [
     reviews: 3512,
     freeShipping: true,
     image: "/products/fone-sony.png",
+    featured: true,
   },
   {
     id: 3,
@@ -37,6 +39,7 @@ export const products = [
     reviews: 1872,
     freeShipping: true,
     image: "/products/galaxy-a55.png",
+    featured: true,
   },
   {
     id: 4,
@@ -50,6 +53,7 @@ export const products = [
     reviews: 934,
     freeShipping: true,
     image: "/products/cafeteira.png",
+    featured: false,
   },
   {
     id: 5,
@@ -63,6 +67,7 @@ export const products = [
     reviews: 567,
     freeShipping: true,
     image: "/products/tv-lg.png",
+    featured: false,
   },
   {
     id: 6,
@@ -76,6 +81,7 @@ export const products = [
     reviews: 825,
     freeShipping: true,
     image: "/products/notebook-lenovo.png",
+    featured: true,
   },
   {
     id: 7,
@@ -89,6 +95,7 @@ export const products = [
     reviews: 721,
     freeShipping: false,
     image: "/products/tenis-adidas.png",
+    featured: false,
   },
   {
     id: 8,
@@ -102,6 +109,7 @@ export const products = [
     reviews: 1420,
     freeShipping: true,
     image: "/products/air-fryer.png",
+    featured: true,
   },
   {
     id: 9,
@@ -115,6 +123,7 @@ export const products = [
     reviews: 2680,
     freeShipping: false,
     image: "/products/mouse-logitech.png",
+    featured: false,
   },
   {
     id: 10,
@@ -128,6 +137,7 @@ export const products = [
     reviews: 4120,
     freeShipping: true,
     image: "/products/controle-xbox.png",
+    featured: true,
   },
   {
     id: 11,
@@ -141,6 +151,7 @@ export const products = [
     reviews: 430,
     freeShipping: false,
     image: "/products/secador-taiff.png",
+    featured: true,
   },
   {
     id: 12,
@@ -154,5 +165,6 @@ export const products = [
     reviews: 687,
     freeShipping: true,
     image: "/products/liquidificador.png",
+    featured: true,
   },
 ];

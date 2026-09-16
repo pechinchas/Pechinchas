@@ -46,6 +46,11 @@ function App() {
           path="/pesquisa"
           element={<SearchResults />}
         />
+             
+        <Route
+          path="/feed"
+          element={<ComingSoon title="Feed de Ofertas" />}
+        />
       </Route>
     </Routes>
   );
