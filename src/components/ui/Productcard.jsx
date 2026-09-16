@@ -19,9 +19,9 @@ function ProductCard({ product }) {
         </span>
 
         <button
-          className="favorite-button"
           type="button"
-          aria-label={`Salvar ${product.name} na lista de desejos`}
+          className="favorite-button"
+          aria-label={`Salvar ${product.name}`}
         >
           <Heart size={20} />
         </button>
@@ -34,12 +34,14 @@ function ProductCard({ product }) {
       </div>
 
       <div className="product-info">
-        <span className="product-store">{product.store}</span>
+        <span className="product-store">
+          {product.store}
+        </span>
 
         <h3>{product.name}</h3>
 
         <div className="product-rating">
-          <Star size={17} fill="currentColor" />
+          <Star size={16} fill="currentColor" />
 
           <span>
             {product.rating} ({product.reviews.toLocaleString("pt-BR")})

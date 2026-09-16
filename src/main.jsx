@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import "./index.css";
 import "./styles/layout.css";
+import "./styles/search.css";
 import "./styles/home.css";
 
 createRoot(document.getElementById("root")).render(
