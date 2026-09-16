@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 
+import SearchResults from "./pages/SearchResults";
 import Layout from "./components/layout/Layout";
 import Category from "./pages/Category";
 import ComingSoon from "./pages/ComingSoon";
@@ -39,6 +40,11 @@ function App() {
         <Route
           path="/perfil"
           element={<ComingSoon title="Perfil" />}
+        />
+
+        <Route
+          path="/pesquisa"
+          element={<SearchResults />}
         />
       </Route>
     </Routes>
