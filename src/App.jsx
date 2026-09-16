@@ -1,10 +1,46 @@
-import { Routes, Route } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
+
+import Layout from "./components/layout/Layout";
+import Category from "./pages/Category";
+import ComingSoon from "./pages/ComingSoon";
 import Home from "./pages/Home";
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+
+        <Route
+          path="/categoria/:category"
+          element={<Category />}
+        />
+
+        <Route
+          path="/notificacoes"
+          element={<ComingSoon title="Notificações" />}
+        />
+
+        <Route
+          path="/comparador"
+          element={<ComingSoon title="Comparador" />}
+        />
+
+        <Route
+          path="/financas"
+          element={<ComingSoon title="Controle Financeiro" />}
+        />
+
+        <Route
+          path="/desejos"
+          element={<ComingSoon title="Lista de Desejos" />}
+        />
+
+        <Route
+          path="/perfil"
+          element={<ComingSoon title="Perfil" />}
+        />
+      </Route>
     </Routes>
   );
 }

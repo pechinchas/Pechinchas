@@ -1,0 +1,92 @@
+import { useNavigate } from "react-router-dom";
+import {
+  Bell,
+  Heart,
+  Scale,
+  User,
+  WalletCards,
+} from "lucide-react";
+
+import SearchBar from "../ui/SearchBar";
+import { categories } from "../../data/categories";
+import logo from "../../assets/images/logo.png";
+
+function Navbar() {
+  const navigate = useNavigate();
+
+  return (
+    <header className="site-header">
+      <div className="header-main">
+        <button
+          className="logo"
+          onClick={() => navigate("/")}
+          type="button"
+          aria-label="Ir para a página inicial"
+        >
+          <img src={logo} alt="" />
+          <span>Pechincha$</span>
+        </button>
+
+        <SearchBar />
+
+        <nav className="header-actions" aria-label="Acessos rápidos">
+          <button
+            type="button"
+            onClick={() => navigate("/notificacoes")}
+          >
+            <Bell size={20} />
+            <span>Notificações</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/comparador")}
+          >
+            <Scale size={20} />
+            <span>Comparar</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/financas")}
+          >
+            <WalletCards size={20} />
+            <span>Finanças</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/desejos")}
+          >
+            <Heart size={20} />
+            <span>Desejos</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/perfil")}
+          >
+            <User size={20} />
+            <span>Perfil</span>
+          </button>
+        </nav>
+      </div>
+
+      <nav className="category-nav" aria-label="Categorias">
+        {categories.map((category) => (
+          <button
+            key={category.id}
+            type="button"
+            onClick={() =>
+              navigate(`/categoria/${category.slug}`)
+            }
+          >
+            {category.name}
+          </button>
+        ))}
+      </nav>
+    </header>
+  );
+}
+
+export default Navbar;
