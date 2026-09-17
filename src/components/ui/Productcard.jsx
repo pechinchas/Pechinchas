@@ -26,11 +26,18 @@ function ProductCard({ product }) {
           <Heart size={20} />
         </button>
 
-        <img
-          src={product.image}
-          alt={product.name}
-          className="product-image"
-        />
+        <button
+          type="button"
+          className="product-image-button"
+          onClick={openProduct}
+          aria-label={`Ver detalhes de ${product.name}`}
+        >
+          <img
+            src={product.image}
+            alt={product.name}
+            className="product-image"
+          />
+        </button>
       </div>
 
       <div className="product-info">
@@ -67,8 +74,8 @@ function ProductCard({ product }) {
         )}
 
         <button
-          className="view-product-button"
           type="button"
+          className="view-product-button"
           onClick={openProduct}
         >
           Ver produto
