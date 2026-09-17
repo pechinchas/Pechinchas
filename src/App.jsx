@@ -5,6 +5,7 @@ import Layout from "./components/layout/Layout";
 import Category from "./pages/Category";
 import ComingSoon from "./pages/ComingSoon";
 import Home from "./pages/Home";
+import ProductDetails from "./pages/ProductDetails";
 
 function App() {
   return (
@@ -50,6 +51,11 @@ function App() {
         <Route
           path="/feed"
           element={<ComingSoon title="Feed de Ofertas" />}
+        />
+
+        <Route
+          path="/produto/:id"
+          element={<ProductDetails />}
         />
       </Route>
     </Routes>

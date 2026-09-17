@@ -7,6 +7,7 @@ import "./index.css";
 import "./styles/layout.css";
 import "./styles/search.css";
 import "./styles/home.css";
+import "./styles/product.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

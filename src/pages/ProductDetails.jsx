@@ -1,0 +1,231 @@
+import {
+  ExternalLink,
+  Heart,
+  Scale,
+  Star,
+  Truck,
+} from "lucide-react";
+
+import {
+  Link,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
+
+import ProductReviews from "../components/product/ProductReviews";
+import ProductSpecifications from "../components/product/ProductSpecifications";
+import SimilarProducts from "../components/product/SimilarProducts";
+import { products } from "../data/products";
+import { reviews } from "../data/reviews";
+import { formatCurrency } from "../utils/formatCurrency";
+
+function ProductDetails() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  const product = products.find(
+    (item) => item.id === Number(id)
+  );
+
+    if (!product) {
+    return (
+      <main className="product-not-found">
+        <h1>Produto não encontrado</h1>
+
+        <p>
+          O produto solicitado não existe ou não está disponível.
+        </p>
+
+        <Link to="/">
+          Voltar para Home
+        </Link>
+      </main>
+    );
+  }
+
+  const savings = product.oldPrice - product.price;
+
+  const productReviews = reviews.filter(
+    (review) => review.productId === product.id
+  );
+
+  const similarProducts = products
+    .filter(
+      (item) =>
+        item.category === product.category &&
+        item.id !== product.id
+    )
+    .slice(0, 4);
+
+      function handleSave() {
+    window.alert(
+      "Produto preparado para ser salvo na Lista de Desejos. A persistência será implementada no tutorial correspondente."
+    );
+  }
+
+  function handleCompare() {
+    navigate(`/comparador?produto=${product.id}`);
+  }
+
+  function handleGoToStore() {
+    window.alert(
+      `Em uma integração real, você seria encaminhado para a oferta de ${product.store}.`
+    );
+  }
+
+    return (
+    <main className="product-details-page">
+      <nav className="breadcrumb">
+        <Link to="/">Home</Link>
+
+        <span>/</span>
+
+        <Link to={`/categoria/${product.category.toLowerCase()}`}>
+          {product.category}
+        </Link>
+
+        <span>/</span>
+
+        <span>{product.name}</span>
+      </nav>
+
+      <section className="product-main">
+        <div className="product-gallery">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="product-main-image"
+          />
+        </div>
+
+        <div className="product-summary">
+          <div className="product-meta">
+            <span>{product.category}</span>
+            <span>•</span>
+            <span>{product.brand}</span>
+          </div>
+
+          <h1>{product.name}</h1>
+
+          <div className="details-rating">
+            <Star size={19} fill="currentColor" />
+
+            <strong>{product.rating}</strong>
+
+            <span>
+              ({product.reviews.toLocaleString("pt-BR")} avaliações)
+            </span>
+          </div>
+
+          <div className="details-store">
+            Vendido por <strong>{product.store}</strong>
+          </div>
+
+          <div className="details-price">
+            <span className="details-old-price">
+              {formatCurrency(product.oldPrice)}
+            </span>
+
+            <div>
+              <strong>
+                {formatCurrency(product.price)}
+              </strong>
+
+              <span className="details-discount">
+                -{product.discount}%
+              </span>
+            </div>
+
+            <span className="details-savings">
+              Economia de {formatCurrency(savings)}
+            </span>
+          </div>
+
+          {product.freeShipping && (
+            <div className="delivery-highlight">
+              <Truck size={21} />
+
+              <div>
+                <strong>Frete grátis</strong>
+                <span>
+                  Consulte condições e disponibilidade na loja.
+                </span>
+              </div>
+            </div>
+          )}
+
+        <div className="product-actions">
+            <button
+              type="button"
+              className="store-button"
+              onClick={handleGoToStore}
+            >
+              Ir para loja
+              <ExternalLink size={18} />
+            </button>
+
+            <button
+              type="button"
+              className="secondary-product-button"
+              onClick={handleSave}
+            >
+              <Heart size={19} />
+              Salvar
+            </button>
+
+            <button
+              type="button"
+              className="secondary-product-button"
+              onClick={handleCompare}
+            >
+              <Scale size={19} />
+              Comparar
+            </button>
+          </div>
+
+          <p className="external-purchase-note">
+            A compra é realizada diretamente no site da loja.
+            O Pechincha$ ajuda você a pesquisar e comparar a oferta.
+          </p>
+        </div>
+      </section>
+
+    <section className="product-section">
+        <h2>Sobre o produto</h2>
+
+        <p className="product-description">
+          {product.description}
+        </p>
+      </section>
+
+      <ProductSpecifications
+        specifications={product.specifications}
+      />
+
+      <aside
+        className="product-ad"
+        aria-label="Espaço publicitário"
+      >
+        <span>PUBLICIDADE</span>
+
+        <div>
+          <strong>Espaço para anúncio</strong>
+
+          <p>
+            Área reservada para campanhas ou ofertas patrocinadas.
+          </p>
+        </div>
+      </aside>
+
+            <ProductReviews
+        reviews={productReviews}
+      />
+
+      <SimilarProducts
+        products={similarProducts}
+      />
+    </main>
+  );
+}
+
+export default ProductDetails;
