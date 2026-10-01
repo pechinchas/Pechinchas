@@ -10,9 +10,11 @@ import {
 import SearchBar from "../ui/SearchBar";
 import { categories } from "../../data/categories";
 import logo from "../../assets/images/logo.png";
+import { useComparator } from "../../context/ComparatorContext";
 
 function Navbar() {
   const navigate = useNavigate();
+  const { selectedProducts } = useComparator();
 
   return (
     <header className="site-header">
@@ -43,7 +45,11 @@ function Navbar() {
             onClick={() => navigate("/comparador")}
           >
             <Scale size={20} />
-            <span>Comparar</span>
+            <span>
+              Comparar
+                {selectedProducts.length > 0 &&
+                  ` (${selectedProducts.length})`}
+            </span>
           </button>
 
           <button
