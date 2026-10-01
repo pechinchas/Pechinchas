@@ -8,11 +8,16 @@ import "./styles/layout.css";
 import "./styles/search.css";
 import "./styles/home.css";
 import "./styles/product.css";
+import "./styles/comparator.css";
+import "./styles/productCard.css";
+import { ComparatorProvider } from "./context/ComparatorContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-      <App />
+      <ComparatorProvider>
+        <App />
+      </ComparatorProvider>
     </BrowserRouter>
   </StrictMode>
 );

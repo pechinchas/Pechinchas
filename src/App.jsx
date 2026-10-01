@@ -6,6 +6,7 @@ import Category from "./pages/Category";
 import ComingSoon from "./pages/ComingSoon";
 import Home from "./pages/Home";
 import ProductDetails from "./pages/ProductDetails";
+import Comparator from "./pages/Comparator";
 
 function App() {
   return (
@@ -25,7 +26,7 @@ function App() {
 
         <Route
           path="/comparador"
-          element={<ComingSoon title="Comparador" />}
+          element={<Comparator />}
         />
 
         <Route

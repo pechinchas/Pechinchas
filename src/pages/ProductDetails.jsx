@@ -18,10 +18,12 @@ import SimilarProducts from "../components/product/SimilarProducts";
 import { products } from "../data/products";
 import { reviews } from "../data/reviews";
 import { formatCurrency } from "../utils/formatCurrency";
+import { useComparator } from "../context/ComparatorContext";
 
 function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { addProduct } = useComparator();
 
   const product = products.find(
     (item) => item.id === Number(id)
@@ -64,7 +66,13 @@ function ProductDetails() {
   }
 
   function handleCompare() {
-    navigate(`/comparador?produto=${product.id}`);
+    const result = addProduct(product);
+
+    window.alert(result.message);
+
+    if (result.success) {
+      navigate("/comparador");
+    }
   }
 
   function handleGoToStore() {

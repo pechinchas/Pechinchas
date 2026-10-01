@@ -1,11 +1,22 @@
-import { Heart, Star } from "lucide-react";
+import { Heart, Star, Scale } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { formatCurrency } from "../../utils/formatCurrency";
+import { useComparator } from "../../context/ComparatorContext";
 
 function ProductCard({ product }) {
   const navigate = useNavigate();
 
   const savings = product.oldPrice - product.price;
+
+  const { addProduct } = useComparator();
+
+  function handleAddToComparator(event) {
+    event.stopPropagation();
+
+    const result = addProduct(product);
+
+    window.alert(result.message);
+  }
 
   function openProduct() {
     navigate(`/produto/${product.id}`);
@@ -72,6 +83,15 @@ function ProductCard({ product }) {
             ✓ Frete grátis
           </span>
         )}
+
+        <button
+          type="button"
+          className="compare-card-button"
+          onClick={handleAddToComparator}
+        >
+          <Scale size={17} />
+          Comparar
+        </button>
 
         <button
           type="button"
