@@ -7,6 +7,7 @@ import ComingSoon from "./pages/ComingSoon";
 import Home from "./pages/Home";
 import ProductDetails from "./pages/ProductDetails";
 import Comparator from "./pages/Comparator";
+import Wishlist from "./pages/Wishlist";
 
 function App() {
   return (
@@ -35,9 +36,9 @@ function App() {
         />
 
         <Route
-          path="/desejos"
-          element={<ComingSoon title="Lista de Desejos" />}
-        />
+  path="/lista-de-desejos"
+  element={<Wishlist />}
+/>
 
         <Route
           path="/perfil"

@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { useWishlist } from "../../context/useWishlist";
 import {
   Bell,
   Heart,
@@ -14,6 +15,9 @@ import { useComparator } from "../../context/ComparatorContext";
 
 function Navbar() {
   const navigate = useNavigate();
+
+  const { wishlistItems } = useWishlist(); 
+
   const { selectedProducts } = useComparator();
 
   return (
@@ -65,7 +69,11 @@ function Navbar() {
             onClick={() => navigate("/desejos")}
           >
             <Heart size={20} />
-            <span>Desejos</span>
+            <span>
+  Lista de Desejos
+  {wishlistItems.length > 0 &&
+    ` (${wishlistItems.length})`}
+</span>
           </button>
 
           <button
