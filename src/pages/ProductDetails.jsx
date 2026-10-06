@@ -19,11 +19,17 @@ import { products } from "../data/products";
 import { reviews } from "../data/reviews";
 import { formatCurrency } from "../utils/formatCurrency";
 import { useComparator } from "../context/ComparatorContext";
+import { useWishlist } from "../context/useWishlist";
 
 function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { addProduct } = useComparator();
+
+  const {
+  addToWishlist,
+  isInWishlist,
+} = useWishlist();
 
   const product = products.find(
     (item) => item.id === Number(id)
@@ -60,10 +66,12 @@ function ProductDetails() {
     .slice(0, 4);
 
       function handleSave() {
-    window.alert(
-      "Produto preparado para ser salvo na Lista de Desejos. A persistência será implementada no tutorial correspondente."
-    );
-  }
+  const result = addToWishlist(product, {
+    source: "product",
+  });
+
+  window.alert(result.message);
+}
 
   function handleCompare() {
     const result = addProduct(product);
@@ -173,13 +181,24 @@ function ProductDetails() {
             </button>
 
             <button
-              type="button"
-              className="secondary-product-button"
-              onClick={handleSave}
-            >
-              <Heart size={19} />
-              Salvar
-            </button>
+  type="button"
+  className="secondary-product-button"
+  onClick={handleSave}
+  disabled={isInWishlist(product.id)}
+>
+  <Heart
+    size={19}
+    fill={
+      isInWishlist(product.id)
+        ? "currentColor"
+        : "none"
+    }
+  />
+
+  {isInWishlist(product.id)
+    ? "Salvo"
+    : "Salvar"}
+</button>
 
             <button
               type="button"

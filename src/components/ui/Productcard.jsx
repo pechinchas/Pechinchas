@@ -2,13 +2,35 @@ import { Heart, Star, Scale } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { useComparator } from "../../context/ComparatorContext";
+import { useWishlist } from "../../context/useWishlist";
 
 function ProductCard({ product }) {
   const navigate = useNavigate();
 
+  const {
+    addToWishlist,
+    removeFromWishlist,
+    isInWishlist,
+  } = useWishlist();
+
+  const saved = isInWishlist(product.id);
+
   const savings = product.oldPrice - product.price;
 
   const { addProduct } = useComparator();
+
+  function handleFavorite(event) {
+    event.stopPropagation();
+
+    if (saved) {
+      removeFromWishlist(product.id);
+      return;
+    }
+
+    addToWishlist(product, {
+      source: "card",
+    });
+  }
 
   function handleAddToComparator(event) {
     event.stopPropagation();
@@ -30,12 +52,22 @@ function ProductCard({ product }) {
         </span>
 
         <button
-          type="button"
-          className="favorite-button"
-          aria-label={`Salvar ${product.name}`}
-        >
-          <Heart size={20} />
-        </button>
+  type="button"
+  className={`favorite-button ${
+    saved ? "saved" : ""
+  }`}
+  onClick={handleFavorite}
+  aria-label={
+    saved
+      ? `Remover ${product.name} da Lista de Desejos`
+      : `Salvar ${product.name} na Lista de Desejos`
+  }
+>
+  <Heart
+    size={20}
+    fill={saved ? "currentColor" : "none"}
+  />
+</button>
 
         <button
           type="button"

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Scale, Trash2 } from "lucide-react";
+import { Scale, Trash2, ShoppingBag } from "lucide-react";
 
 import AttributeSelector from "../components/comparator/AttributeSelector";
 import ComparisonProducts from "../components/comparator/ComparisonProducts";
 import ComparisonTable from "../components/comparator/ComparisonTable";
 import ProductSelector from "../components/comparator/ProductSelector";
-
+import { useWishlist } from "../context/useWishlist";
 import { useComparator } from "../context/ComparatorContext";
 
 const defaultAttributes = [
@@ -21,6 +21,11 @@ function Comparator() {
     selectedProducts,
     clearComparator,
   } = useComparator();
+
+  const {
+    addToWishlist,
+    isInWishlist,
+  } = useWishlist();
 
   const [selectedAttributes, setSelectedAttributes] =
     useState(defaultAttributes);
@@ -50,21 +55,6 @@ function Comparator() {
     }
   }, [chosenProductId]);
 
-  useEffect(() => {
-    const chosenStillExists =
-      selectedProducts.some(
-        (product) =>
-          product.id === chosenProductId
-      );
-
-    if (
-      chosenProductId &&
-      !chosenStillExists
-    ) {
-      setChosenProductId(null);
-    }
-  }, [selectedProducts, chosenProductId]);
-
     function handleChooseProduct(productId) {
     if (chosenProductId === productId) {
       setChosenProductId(null);
@@ -73,6 +63,28 @@ function Comparator() {
 
     setChosenProductId(productId);
   }
+
+  function handlePlanChosenProduct() {
+  const chosenProduct =
+    selectedProducts.find(
+      (product) =>
+        product.id === chosenProductId
+    );
+
+  if (!chosenProduct) {
+    return;
+  }
+
+  const result = addToWishlist(
+    chosenProduct,
+    {
+      source: "comparator",
+      planned: true,
+    }
+  );
+
+  window.alert(result.message);
+}
 
   function handleClearComparator() {
     clearComparator();
@@ -187,6 +199,18 @@ function Comparator() {
               compra. Isso ainda não significa que a compra
               foi realizada.
             </p>
+
+            <button
+  type="button"
+  className="plan-chosen-product-button"
+  onClick={handlePlanChosenProduct}
+>
+  <ShoppingBag size={17} />
+
+  {isInWishlist(chosenProductId)
+    ? "Atualizar como compra planejada"
+    : "Salvar como compra planejada"}
+</button>
           </div>
         </section>
       )}
