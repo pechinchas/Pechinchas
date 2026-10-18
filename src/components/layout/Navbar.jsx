@@ -66,7 +66,7 @@ function Navbar() {
 
           <button
             type="button"
-            onClick={() => navigate("/desejos")}
+            onClick={() => navigate("/lista-de-desejos")}
           >
             <Heart size={20} />
             <span>
