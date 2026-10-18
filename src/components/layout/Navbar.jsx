@@ -3,6 +3,7 @@ import { useWishlist } from "../../context/useWishlist";
 import {
   Bell,
   Heart,
+  Tags,
   Scale,
   User,
   WalletCards,
@@ -45,6 +46,14 @@ function Navbar() {
           </button>
 
           <button
+  type="button"
+  onClick={() => navigate("/feed")}
+>
+  <Tags size={20} />
+  <span>Ofertas</span>
+</button>
+
+          <button
             type="button"
             onClick={() => navigate("/comparador")}
           >
@@ -66,7 +75,7 @@ function Navbar() {
 
           <button
             type="button"
-            onClick={() => navigate("/desejos")}
+            onClick={() => navigate("/lista-de-desejos")}
           >
             <Heart size={20} />
             <span>
