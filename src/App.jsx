@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 
+import OffersFeed from "./pages/OffersFeed";
 import SearchResults from "./pages/SearchResults";
 import Layout from "./components/layout/Layout";
 import Category from "./pages/Category";
@@ -51,9 +52,9 @@ function App() {
         />
              
         <Route
-          path="/feed"
-          element={<ComingSoon title="Feed de Ofertas" />}
-        />
+  path="/feed"
+  element={<OffersFeed />}
+/>
 
         <Route
           path="/produto/:id"
