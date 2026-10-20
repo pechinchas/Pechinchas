@@ -9,11 +9,44 @@ import Home from "./pages/Home";
 import ProductDetails from "./pages/ProductDetails";
 import Comparator from "./pages/Comparator";
 import Wishlist from "./pages/Wishlist";
+import AuthPage from "./pages/AuthPage";
+import Onboarding from "./pages/Onboarding";
+import Profile from "./pages/Profile";
+import RequireAuth from "./components/auth/RequireAuth";
+
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
+      <Route
+  path="/entrar"
+  element={<AuthPage />}
+/>
+
+<Route
+  path="/cadastro"
+  element={<AuthPage initialMode="signup" />}
+/>
+
+<Route
+  path="/interesses"
+  element={
+    <RequireAuth>
+      <Onboarding />
+    </RequireAuth>
+  }
+/>
+
+<Route
+  path="/perfil"
+  element={
+    <RequireAuth>
+      <Profile />
+    </RequireAuth>
+  }
+/>
+
         <Route path="/" element={<Home />} />
 
         <Route
@@ -41,10 +74,6 @@ function App() {
   element={<Wishlist />}
 />
 
-        <Route
-          path="/perfil"
-          element={<ComingSoon title="Perfil" />}
-        />
 
         <Route
           path="/pesquisa"

@@ -1,5 +1,8 @@
+
+import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useWishlist } from "../../context/useWishlist";
+
 import {
   Bell,
   Heart,
@@ -17,7 +20,9 @@ import { useComparator } from "../../context/ComparatorContext";
 function Navbar() {
   const navigate = useNavigate();
 
-  const { wishlistItems } = useWishlist(); 
+  const { user, profile } = useAuth();
+
+  const { wishlistItems } = useWishlist();
 
   const { selectedProducts } = useComparator();
 
@@ -36,7 +41,10 @@ function Navbar() {
 
         <SearchBar />
 
-        <nav className="header-actions" aria-label="Acessos rápidos">
+        <nav
+          className="header-actions"
+          aria-label="Acessos rápidos"
+        >
           <button
             type="button"
             onClick={() => navigate("/notificacoes")}
@@ -46,12 +54,12 @@ function Navbar() {
           </button>
 
           <button
-  type="button"
-  onClick={() => navigate("/feed")}
->
-  <Tags size={20} />
-  <span>Ofertas</span>
-</button>
+            type="button"
+            onClick={() => navigate("/feed")}
+          >
+            <Tags size={20} />
+            <span>Ofertas</span>
+          </button>
 
           <button
             type="button"
@@ -60,8 +68,8 @@ function Navbar() {
             <Scale size={20} />
             <span>
               Comparar
-                {selectedProducts.length > 0 &&
-                  ` (${selectedProducts.length})`}
+              {selectedProducts.length > 0 &&
+                ` (${selectedProducts.length})`}
             </span>
           </button>
 
@@ -79,23 +87,32 @@ function Navbar() {
           >
             <Heart size={20} />
             <span>
-  Lista de Desejos
-  {wishlistItems.length > 0 &&
-    ` (${wishlistItems.length})`}
-</span>
+              Lista de Desejos
+              {wishlistItems.length > 0 &&
+                ` (${wishlistItems.length})`}
+            </span>
           </button>
 
           <button
             type="button"
-            onClick={() => navigate("/perfil")}
+            onClick={() =>
+              navigate(user ? "/perfil" : "/entrar")
+            }
           >
             <User size={20} />
-            <span>Perfil</span>
+            <span>
+              {user
+                ? profile?.display_name?.split(" ")[0] || "Perfil"
+                : "Entrar"}
+            </span>
           </button>
         </nav>
       </div>
 
-      <nav className="category-nav" aria-label="Categorias">
+      <nav
+        className="category-nav"
+        aria-label="Categorias"
+      >
         {categories.map((category) => (
           <button
             key={category.id}

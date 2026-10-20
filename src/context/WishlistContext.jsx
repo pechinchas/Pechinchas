@@ -1,3 +1,5 @@
+import { useAuth } from "./AuthContext";
+
 import {
   useEffect,
   useState,
@@ -6,15 +8,18 @@ import {
 import { WishlistContext } from "./WishlistContextValue";
 
 export function WishlistProvider({ children }) {
+  const { user } = useAuth();
+
+  const wishlistStorageKey =
+    `pechinchas-wishlist:${user?.id ?? "guest"}`;
+
   const [wishlistItems, setWishlistItems] = useState(() => {
     try {
-      const savedWishlist = localStorage.getItem(
-        "pechinchas-wishlist"
+      const saved = localStorage.getItem(
+        wishlistStorageKey
       );
 
-      return savedWishlist
-        ? JSON.parse(savedWishlist)
-        : [];
+      return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
     }
@@ -22,10 +27,10 @@ export function WishlistProvider({ children }) {
 
   useEffect(() => {
     localStorage.setItem(
-      "pechinchas-wishlist",
+      wishlistStorageKey,
       JSON.stringify(wishlistItems)
     );
-  }, [wishlistItems]);
+  }, [wishlistItems, wishlistStorageKey]);
 
   function isInWishlist(productId) {
     return wishlistItems.some(
@@ -88,10 +93,9 @@ export function WishlistProvider({ children }) {
 
     return {
       success: true,
-      message:
-        planned
-          ? "Produto salvo como compra planejada."
-          : "Produto salvo na Lista de Desejos.",
+      message: planned
+        ? "Produto salvo como compra planejada."
+        : "Produto salvo na Lista de Desejos.",
     };
   }
 
