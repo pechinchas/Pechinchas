@@ -1,4 +1,6 @@
 import { useAuth } from "./AuthContext";
+import { useNotifications } from
+  "./NotificationContext";
 
 import {
   createContext,
@@ -11,6 +13,8 @@ const ComparatorContext = createContext();
 
 export function ComparatorProvider({ children }) {
   const { user } = useAuth();
+
+  const { logActivity } = useNotifications();
 
   const comparatorStorageKey =
     `pechinchas-comparator:${user?.id ?? "guest"}`;
@@ -67,6 +71,13 @@ export function ComparatorProvider({ children }) {
       product,
     ]);
 
+    void logActivity({
+      action: "comparator_added",
+      summary:
+        `Adicionou ao Comparador: ${product.name}`,
+      targetPath: "/comparador",
+    }).catch(console.error);
+
     return {
       success: true,
       message: "Produto adicionado ao comparador.",
@@ -97,6 +108,6 @@ export function ComparatorProvider({ children }) {
   );
 }
 
-export function useComparator() {
+export function () {
   return useContext(ComparatorContext);
 }

@@ -1,4 +1,6 @@
 import { useAuth } from "./AuthContext";
+import { useNotifications } from
+  "./NotificationContext";
 
 import {
   useEffect,
@@ -9,6 +11,7 @@ import { WishlistContext } from "./WishlistContextValue";
 
 export function WishlistProvider({ children }) {
   const { user } = useAuth();
+  const { logActivity } = useNotifications();
 
   const wishlistStorageKey =
     `pechinchas-wishlist:${user?.id ?? "guest"}`;
@@ -55,13 +58,19 @@ export function WishlistProvider({ children }) {
           current.map((item) =>
             item.product.id === product.id
               ? {
-                  ...item,
-                  planned: true,
-                  source,
-                }
+                ...item,
+                planned: true,
+                source,
+              }
               : item
           )
         );
+
+        void logActivity({
+          action: "wishlist_added",
+          summary: `Salvou na Lista de Desejos: ${product.name}`,
+          targetPath: `/produto/${product.id}`,
+        }).catch(console.error);
 
         return {
           success: true,
@@ -100,11 +109,25 @@ export function WishlistProvider({ children }) {
   }
 
   function removeFromWishlist(productId) {
+    const removedItem = wishlistItems.find(
+      (item) => item.product.id === productId
+    );
+
     setWishlistItems((current) =>
       current.filter(
         (item) => item.product.id !== productId
       )
     );
+
+    if (removedItem) {
+      void logActivity({
+        action: "wishlist_removed",
+        summary:
+          `Removeu da Lista de Desejos: ` +
+          removedItem.product.name,
+        targetPath: "/desejos",
+      }).catch(console.error);
+    }
   }
 
   function updateWishlistItem(
@@ -115,9 +138,9 @@ export function WishlistProvider({ children }) {
       current.map((item) =>
         item.product.id === productId
           ? {
-              ...item,
-              ...updates,
-            }
+            ...item,
+            ...updates,
+          }
           : item
       )
     );

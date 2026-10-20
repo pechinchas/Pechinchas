@@ -5,7 +5,12 @@ import { ComparatorProvider } from "./context/ComparatorContext";
 import { WishlistProvider } from "./context/WishlistContext";
 import { FeedProvider } from "./context/FeedContext";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import {
+  NotificationProvider,
+} from "./context/NotificationContext";
 
+import NotificationEngine from
+"./components/notifications/NotificationEngine";
 
 
 import App from "./App.jsx";
@@ -19,6 +24,7 @@ import "./styles/productCard.css";
 import "./styles/wishlist.css";
 import "./styles/feed.css";
 import "./styles/auth.css";
+import "./styles/notifications.css";
 
 function UserScopedProviders() {
   const { user, authLoading } = useAuth();
@@ -30,30 +36,28 @@ function UserScopedProviders() {
   const accountKey = user?.id ?? "guest";
 
   return (
-    <ComparatorProvider key={accountKey}>
-      <WishlistProvider>
-        <FeedProvider>
-          <App />
-        </FeedProvider>
-      </WishlistProvider>
-    </ComparatorProvider>
+    <NotificationProvider key={accountKey}>
+      <ComparatorProvider>
+        <WishlistProvider>
+          <FeedProvider>
+            <FinanceProvider>
+              <NotificationEngine />
+              <App />
+            </FinanceProvider>
+          </FeedProvider>
+        </WishlistProvider>
+      </ComparatorProvider>
+    </NotificationProvider>
   );
 }
 
-
-createRoot(document.getElementById("root")).render(
+createRoot(
+  document.getElementById("root")
+).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <UserScopedProviders>
-          <ComparatorProvider>
-            <WishlistProvider>
-              <FeedProvider>
-                <App />
-              </FeedProvider>
-            </WishlistProvider>
-          </ComparatorProvider>
-        </UserScopedProviders>
+        <UserScopedProviders />
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>
