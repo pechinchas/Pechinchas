@@ -1,3 +1,5 @@
+import { useAuth } from "./AuthContext";
+
 import {
   createContext,
   useContext,
@@ -8,21 +10,27 @@ import {
 const ComparatorContext = createContext();
 
 export function ComparatorProvider({ children }) {
-  const [selectedProducts, setSelectedProducts] = useState(() => {
-    const savedProducts =
-      localStorage.getItem("pechinchas-comparator");
+  const { user } = useAuth();
 
-    return savedProducts
-      ? JSON.parse(savedProducts)
-      : [];
+  const comparatorStorageKey =
+    `pechinchas-comparator:${user?.id ?? "guest"}`;
+
+  const [selectedProducts, setSelectedProducts] = useState(() => {
+    try {
+      const saved = localStorage.getItem(comparatorStorageKey);
+
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
   });
 
   useEffect(() => {
     localStorage.setItem(
-      "pechinchas-comparator",
+      comparatorStorageKey,
       JSON.stringify(selectedProducts)
     );
-  }, [selectedProducts]);
+  }, [selectedProducts, comparatorStorageKey]);
 
   function addProduct(product) {
     const alreadySelected = selectedProducts.some(
@@ -67,9 +75,7 @@ export function ComparatorProvider({ children }) {
 
   function removeProduct(productId) {
     setSelectedProducts((current) =>
-      current.filter(
-        (product) => product.id !== productId
-      )
+      current.filter((product) => product.id !== productId)
     );
   }
 

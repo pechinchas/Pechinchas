@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Scale, Trash2, ShoppingBag } from "lucide-react";
 
@@ -7,6 +8,7 @@ import ComparisonTable from "../components/comparator/ComparisonTable";
 import ProductSelector from "../components/comparator/ProductSelector";
 import { useWishlist } from "../context/useWishlist";
 import { useComparator } from "../context/ComparatorContext";
+import { useAuth } from "../context/AuthContext";
 
 const defaultAttributes = [
   "price",
@@ -17,6 +19,11 @@ const defaultAttributes = [
 ];
 
 function Comparator() {
+  const { user } = useAuth();
+
+  const chosenStorageKey =
+    `pechinchas-chosen-product:${user?.id ?? "guest"}`;
+
   const {
     selectedProducts,
     clearComparator,
@@ -32,30 +39,38 @@ function Comparator() {
 
   const [chosenProductId, setChosenProductId] =
     useState(() => {
-      const savedChoice =
-        localStorage.getItem(
-          "pechinchas-chosen-product"
-        );
+      const saved = localStorage.getItem(chosenStorageKey);
 
-      return savedChoice
-        ? Number(savedChoice)
+      return saved !== null
+        ? Number(saved)
         : null;
     });
 
-      useEffect(() => {
-    if (chosenProductId) {
+  useEffect(() => {
+    if (chosenProductId !== null) {
       localStorage.setItem(
-        "pechinchas-chosen-product",
-        chosenProductId
+        chosenStorageKey,
+        String(chosenProductId)
       );
     } else {
-      localStorage.removeItem(
-        "pechinchas-chosen-product"
-      );
+      localStorage.removeItem(chosenStorageKey);
     }
-  }, [chosenProductId]);
+  }, [chosenProductId, chosenStorageKey]);
 
-    function handleChooseProduct(productId) {
+  // Limpa a escolha se o produto escolhido for removido
+  // da lista de produtos selecionados.
+  useEffect(() => {
+    if (
+      chosenProductId !== null &&
+      !selectedProducts.some(
+        (product) => product.id === chosenProductId
+      )
+    ) {
+      setChosenProductId(null);
+    }
+  }, [selectedProducts, chosenProductId]);
+
+  function handleChooseProduct(productId) {
     if (chosenProductId === productId) {
       setChosenProductId(null);
       return;
@@ -65,33 +80,31 @@ function Comparator() {
   }
 
   function handlePlanChosenProduct() {
-  const chosenProduct =
-    selectedProducts.find(
-      (product) =>
-        product.id === chosenProductId
+    const chosenProduct = selectedProducts.find(
+      (product) => product.id === chosenProductId
     );
 
-  if (!chosenProduct) {
-    return;
-  }
-
-  const result = addToWishlist(
-    chosenProduct,
-    {
-      source: "comparator",
-      planned: true,
+    if (!chosenProduct) {
+      return;
     }
-  );
 
-  window.alert(result.message);
-}
+    const result = addToWishlist(
+      chosenProduct,
+      {
+        source: "comparator",
+        planned: true,
+      }
+    );
+
+    window.alert(result.message);
+  }
 
   function handleClearComparator() {
     clearComparator();
     setChosenProductId(null);
   }
 
-    return (
+  return (
     <main className="comparator-page">
       <header className="comparator-header">
         <div>
@@ -122,7 +135,7 @@ function Comparator() {
 
       <ProductSelector />
 
-            {selectedProducts.length > 0 && (
+      {selectedProducts.length > 0 && (
         <>
           <section className="comparison-area">
             <div className="comparison-count">
@@ -150,16 +163,12 @@ function Comparator() {
                 <AttributeSelector
                   selectedProducts={selectedProducts}
                   selectedAttributes={selectedAttributes}
-                  setSelectedAttributes={
-                    setSelectedAttributes
-                  }
+                  setSelectedAttributes={setSelectedAttributes}
                 />
 
                 <ComparisonTable
                   products={selectedProducts}
-                  selectedAttributes={
-                    selectedAttributes
-                  }
+                  selectedAttributes={selectedAttributes}
                 />
               </>
             )}
@@ -167,7 +176,7 @@ function Comparator() {
         </>
       )}
 
-            {selectedProducts.length === 0 && (
+      {selectedProducts.length === 0 && (
         <section className="empty-comparator">
           <Scale size={50} />
 
@@ -180,7 +189,7 @@ function Comparator() {
         </section>
       )}
 
-      {chosenProductId && (
+      {chosenProductId !== null && (
         <section className="purchase-choice">
           <div>
             <span>Sua escolha após a comparação</span>
@@ -188,8 +197,7 @@ function Comparator() {
             <strong>
               {
                 selectedProducts.find(
-                  (product) =>
-                    product.id === chosenProductId
+                  (product) => product.id === chosenProductId
                 )?.name
               }
             </strong>
@@ -201,16 +209,16 @@ function Comparator() {
             </p>
 
             <button
-  type="button"
-  className="plan-chosen-product-button"
-  onClick={handlePlanChosenProduct}
->
-  <ShoppingBag size={17} />
+              type="button"
+              className="plan-chosen-product-button"
+              onClick={handlePlanChosenProduct}
+            >
+              <ShoppingBag size={17} />
 
-  {isInWishlist(chosenProductId)
-    ? "Atualizar como compra planejada"
-    : "Salvar como compra planejada"}
-</button>
+              {isInWishlist(chosenProductId)
+                ? "Atualizar como compra planejada"
+                : "Salvar como compra planejada"}
+            </button>
           </div>
         </section>
       )}
