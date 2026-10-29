@@ -3,11 +3,8 @@ import { useState } from "react";
 import { useFinance } from
   "../context/FinanceContext";
 
-import { useWishlist } from
-  "../context/WishlistContext";
-
-import { useAuth } from
-  "../context/AuthContext";
+import { useWishlist } from "../context/useWishlist";
+import { useAuth } from "../context/useAuth";
 
 import BudgetEditor from
   "../components/finance/BudgetEditor";

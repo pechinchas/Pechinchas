@@ -7,7 +7,7 @@ import {
 } from "react";
 
 import { supabase } from "../services/supabase";
-import { useAuth } from "./useAuth";
+import { useAuth } from "../context/useAuth";
 import { toCents } from "../utils/money";
 
 /* eslint-disable react-refresh/only-export-components */
