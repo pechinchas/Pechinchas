@@ -6,7 +6,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import { supabase } from "../services/supabase";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 function AuthPage({ initialMode = "login" }) {
   const navigate = useNavigate();

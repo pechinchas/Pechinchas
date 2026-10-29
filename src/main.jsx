@@ -1,14 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { ComparatorProvider } from "./context/ComparatorContext";
-import { WishlistProvider } from "./context/WishlistContext";
-import { FeedProvider } from "./context/FeedContext";
-import { AuthProvider, useAuth } from "./context/AuthContext";
 
+import { AuthProvider } from "./context/AuthContext";
+import RootProviders from "./components/RootProviders";
 
-
-import App from "./App.jsx";
 import "./index.css";
 import "./styles/layout.css";
 import "./styles/search.css";
@@ -19,41 +15,13 @@ import "./styles/productCard.css";
 import "./styles/wishlist.css";
 import "./styles/feed.css";
 import "./styles/auth.css";
-
-function UserScopedProviders() {
-  const { user, authLoading } = useAuth();
-
-  if (authLoading) {
-    return <p>Carregando Pechincha$...</p>;
-  }
-
-  const accountKey = user?.id ?? "guest";
-
-  return (
-    <ComparatorProvider key={accountKey}>
-      <WishlistProvider>
-        <FeedProvider>
-          <App />
-        </FeedProvider>
-      </WishlistProvider>
-    </ComparatorProvider>
-  );
-}
-
+import "./styles/finance.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <AuthProvider>
-        <UserScopedProviders>
-          <ComparatorProvider>
-            <WishlistProvider>
-              <FeedProvider>
-                <App />
-              </FeedProvider>
-            </WishlistProvider>
-          </ComparatorProvider>
-        </UserScopedProviders>
+        <RootProviders />
       </AuthProvider>
     </BrowserRouter>
   </StrictMode>

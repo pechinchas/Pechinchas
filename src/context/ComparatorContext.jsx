@@ -1,4 +1,4 @@
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth";
 
 import {
   createContext,
@@ -6,6 +6,8 @@ import {
   useEffect,
   useState,
 } from "react";
+
+/* eslint-disable react-refresh/only-export-components */
 
 const ComparatorContext = createContext();
 

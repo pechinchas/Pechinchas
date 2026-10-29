@@ -1,9 +1,11 @@
+
 import {
   Heart,
-  Infinity,
+  Infinity as InfinityIcon,
   Scale,
   WalletCards,
 } from "lucide-react";
+
 
 import { useNavigate } from "react-router-dom";
 
@@ -23,7 +25,7 @@ const actions = [
   {
     title: "Feed de ofertas",
     description: "Encontre novas oportunidades",
-    icon: Infinity,
+    icon: InfinityIcon,
     path: "/feed",
   },
   {
