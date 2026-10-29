@@ -7,6 +7,8 @@ import { formatCurrency } from "../../utils/formatCurrency";
 import { useNavigate } from "react-router-dom";
 
 function ProductSelector() {
+  const navigate = useNavigate();
+
   const [search, setSearch] = useState("");
 
   const {

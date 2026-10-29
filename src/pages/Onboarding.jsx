@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import PreferencePicker from
   "../components/auth/PreferencePicker";
 
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 function Onboarding() {
   const navigate = useNavigate();

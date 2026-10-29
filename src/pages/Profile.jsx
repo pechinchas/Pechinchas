@@ -1,55 +1,47 @@
 
-import {
-  useEffect,
-  useState,
-} from "react";
-
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import PreferencePicker from
-  "../components/auth/PreferencePicker";
-
-import { useAuth } from "../context/AuthContext";
-
-import { preferenceCategories } from
-  "../data/preferenceCategories";
+import PreferencePicker from "../components/auth/PreferencePicker";
+import { useAuth } from "../context/useAuth";
+import { preferenceCategories } from "../data/preferenceCategories";
 
 function Profile() {
+  const { profile, profileLoading, profileError } = useAuth();
+
+  if (profileLoading) {
+    return (
+      <main className="profile-page">
+        <p>Carregando perfil...</p>
+      </main>
+    );
+  }
+
+  if (profileError || !profile) {
+    return (
+      <main className="profile-page">
+        <h1>Meu perfil</h1>
+        <p className="auth-error" role="alert">
+          {profileError || "Não foi possível carregar seu perfil."}
+        </p>
+      </main>
+    );
+  }
+
+  return <ProfileForm key={profile.id} profile={profile} />;
+}
+
+function ProfileForm({ profile }) {
   const navigate = useNavigate();
+  const { user, updateProfile, signOut } = useAuth();
 
-  const {
-    user,
-    profile,
-    updateProfile,
-    signOut,
-  } = useAuth();
-
-  const [name, setName] = useState(
-    profile?.display_name || ""
-  );
-
-  const [categories, setCategories] = useState(
-    profile?.categories || []
-  );
-
-  const [topics, setTopics] = useState(
-    profile?.topics || []
-  );
-
-  const [editingPreferences, setEditingPreferences] =
-    useState(false);
-
+  const [name, setName] = useState(profile.display_name || "");
+  const [categories, setCategories] = useState(profile.categories || []);
+  const [topics, setTopics] = useState(profile.topics || []);
+  const [editingPreferences, setEditingPreferences] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (!profile) return;
-
-    setName(profile.display_name || "");
-    setCategories(profile.categories || []);
-    setTopics(profile.topics || []);
-  }, [profile]);
 
   async function handleSaveProfile() {
     if (!name.trim()) {
@@ -79,7 +71,7 @@ function Profile() {
     } catch (caughtError) {
       setError(
         caughtError.message ||
-        "Não foi possível atualizar o perfil."
+          "Não foi possível atualizar o perfil."
       );
     } finally {
       setSaving(false);
@@ -105,7 +97,6 @@ function Profile() {
     <main className="profile-page">
       <header className="profile-header">
         <h1>Meu perfil</h1>
-
         <p>
           Gerencie seus dados e personalize suas recomendações.
         </p>
@@ -116,25 +107,17 @@ function Profile() {
 
         <label>
           Nome
-
           <input
             type="text"
             value={name}
-            onChange={(event) =>
-              setName(event.target.value)
-            }
+            onChange={(event) => setName(event.target.value)}
             maxLength={80}
           />
         </label>
 
         <label>
           E-mail
-
-          <input
-            type="email"
-            value={user?.email || ""}
-            disabled
-          />
+          <input type="email" value={user?.email || ""} disabled />
         </label>
 
         <p className="profile-note">
@@ -146,19 +129,15 @@ function Profile() {
         <div className="profile-section-heading">
           <div>
             <h2>Meus interesses</h2>
-
             <p>
-              Essas escolhas influenciam as ofertas
-              recomendadas para você.
+              Essas escolhas influenciam as ofertas recomendadas para você.
             </p>
           </div>
 
           {!editingPreferences && (
             <button
               type="button"
-              onClick={() =>
-                setEditingPreferences(true)
-              }
+              onClick={() => setEditingPreferences(true)}
             >
               Alterar interesses
             </button>
@@ -184,21 +163,16 @@ function Profile() {
           </>
         ) : (
           <div className="profile-interests-summary">
-            {(profile?.categories || []).map((slug) => {
+            {(profile.categories || []).map((slug) => {
               const category = preferenceCategories.find(
                 (item) => item.slug === slug
               );
 
-              return (
-                <span key={slug}>
-                  {category?.name || slug}
-                </span>
-              );
+              return <span key={slug}>{category?.name || slug}</span>;
             })}
 
             <p>
-              {profile?.topics?.length || 0} assuntos
-              específicos selecionados.
+              {profile.topics?.length || 0} assuntos específicos selecionados.
             </p>
           </div>
         )}
@@ -223,9 +197,7 @@ function Profile() {
           onClick={handleSaveProfile}
           disabled={saving}
         >
-          {saving
-            ? "Salvando..."
-            : "Salvar alterações"}
+          {saving ? "Salvando..." : "Salvar alterações"}
         </button>
 
         <button

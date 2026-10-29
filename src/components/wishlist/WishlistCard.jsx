@@ -6,6 +6,14 @@ import {
   Trash2,
 } from "lucide-react";
 
+import { useState } from "react";
+
+import { useFinance } from
+  "../../context/FinanceContext";
+
+import { useAuth } from
+  "../../context/useAuth";
+
 import { useNavigate } from "react-router-dom";
 
 import { useComparator } from "../../context/ComparatorContext";
@@ -23,6 +31,16 @@ function WishlistCard({ item }) {
     removeFromWishlist,
     updateWishlistItem,
   } = useWishlist();
+
+  const { user } = useAuth();
+
+const { addFromWishlist } = useFinance();
+
+const [financeSaving, setFinanceSaving] =
+  useState(false);
+
+const [financeError, setFinanceError] =
+  useState("");
 
   const { product } = item;
     const targetPriceNumber =
@@ -65,6 +83,35 @@ const progressPercentage =
       targetPrice: value,
     });
   }
+
+  async function handleFinancePlan() {
+  if (!user) {
+    navigate("/entrar");
+    return;
+  }
+
+  setFinanceSaving(true);
+  setFinanceError("");
+
+  try {
+    await addFromWishlist(item);
+
+    if (!item.planned) {
+      updateWishlistItem(product.id, {
+        planned: true,
+      });
+    }
+
+    navigate("/financas");
+  } catch (caughtError) {
+    setFinanceError(
+      caughtError.message ||
+      "Não foi possível criar a meta financeira."
+    );
+  } finally {
+    setFinanceSaving(false);
+  }
+}
 
   function handleTogglePlanned() {
     updateWishlistItem(product.id, {
@@ -259,6 +306,17 @@ const progressPercentage =
               ? "Compra planejada"
               : "Planejar compra"}
           </button>
+          
+          <button
+            type="button"
+            className="wishlist-finance-button"
+            onClick={handleFinancePlan}
+            disabled={financeSaving}
+          >
+            {financeSaving
+              ? "Enviando..."
+              : "Planejar nas Finanças"}
+          </button>
 
           <button
             type="button"
@@ -271,6 +329,12 @@ const progressPercentage =
             <Trash2 size={17} />
             Remover
           </button>
+
+          {financeError && (
+            <p className="finance-error" role="alert">
+              {financeError}
+            </p>
+          )}
         </div>
       </div>
     </article>
