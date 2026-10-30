@@ -1,6 +1,6 @@
-import { useAuth } from "./AuthContext";
-import { useNotifications } from
-  "./NotificationContext";
+
+import { useAuth } from "./useAuth";
+import { useNotifications } from "./NotificationContext";
 
 import {
   createContext,
@@ -9,11 +9,12 @@ import {
   useState,
 } from "react";
 
+/* eslint-disable react-refresh/only-export-components */
+
 const ComparatorContext = createContext();
 
 export function ComparatorProvider({ children }) {
   const { user } = useAuth();
-
   const { logActivity } = useNotifications();
 
   const comparatorStorageKey =
@@ -73,8 +74,7 @@ export function ComparatorProvider({ children }) {
 
     void logActivity({
       action: "comparator_added",
-      summary:
-        `Adicionou ao Comparador: ${product.name}`,
+      summary: `Adicionou ao Comparador: ${product.name}`,
       targetPath: "/comparador",
     }).catch(console.error);
 
@@ -86,7 +86,9 @@ export function ComparatorProvider({ children }) {
 
   function removeProduct(productId) {
     setSelectedProducts((current) =>
-      current.filter((product) => product.id !== productId)
+      current.filter(
+        (product) => product.id !== productId
+      )
     );
   }
 
@@ -108,6 +110,6 @@ export function ComparatorProvider({ children }) {
   );
 }
 
-export function () {
+export function useComparator() {
   return useContext(ComparatorContext);
 }

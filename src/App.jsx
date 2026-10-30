@@ -13,6 +13,7 @@ import AuthPage from "./pages/AuthPage";
 import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
 import RequireAuth from "./components/auth/RequireAuth";
+import FinanceDashboard from "./pages/FinanceDashboard";
 import Notifications from "./pages/Notifications";
 
 function App() {
@@ -71,7 +72,7 @@ function App() {
 
         <Route
           path="/financas"
-          element={<ComingSoon title="Controle Financeiro" />}
+          element={<FinanceDashboard />}
         />
 
         <Route

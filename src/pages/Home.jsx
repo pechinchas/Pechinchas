@@ -6,7 +6,7 @@ import HeroBanner from "../components/home/HeroBanner";
 import ProductSection from "../components/home/ProductSection";
 import QuickActions from "../components/home/QuickActions";
 import { products } from "../data/products";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { rankProducts } from "../utils/recommendations";
 
 function Home() {

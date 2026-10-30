@@ -1,6 +1,6 @@
-import { useAuth } from "./AuthContext";
-import { useNotifications } from
-  "./NotificationContext";
+
+import { useAuth } from "./useAuth";
+import { useNotifications } from "./NotificationContext";
 
 import {
   useEffect,
@@ -58,17 +58,18 @@ export function WishlistProvider({ children }) {
           current.map((item) =>
             item.product.id === product.id
               ? {
-                ...item,
-                planned: true,
-                source,
-              }
+                  ...item,
+                  planned: true,
+                  source,
+                }
               : item
           )
         );
 
         void logActivity({
           action: "wishlist_added",
-          summary: `Salvou na Lista de Desejos: ${product.name}`,
+          summary:
+            `Salvou na Lista de Desejos: ${product.name}`,
           targetPath: `/produto/${product.id}`,
         }).catch(console.error);
 
@@ -100,6 +101,13 @@ export function WishlistProvider({ children }) {
       newItem,
     ]);
 
+    void logActivity({
+      action: "wishlist_added",
+      summary:
+        `Salvou na Lista de Desejos: ${product.name}`,
+      targetPath: `/produto/${product.id}`,
+    }).catch(console.error);
+
     return {
       success: true,
       message: planned
@@ -123,9 +131,8 @@ export function WishlistProvider({ children }) {
       void logActivity({
         action: "wishlist_removed",
         summary:
-          `Removeu da Lista de Desejos: ` +
-          removedItem.product.name,
-        targetPath: "/desejos",
+          `Removeu da Lista de Desejos: ${removedItem.product.name}`,
+        targetPath: "/lista-de-desejos",
       }).catch(console.error);
     }
   }
@@ -138,9 +145,9 @@ export function WishlistProvider({ children }) {
       current.map((item) =>
         item.product.id === productId
           ? {
-            ...item,
-            ...updates,
-          }
+              ...item,
+              ...updates,
+            }
           : item
       )
     );

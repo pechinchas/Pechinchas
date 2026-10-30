@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 
-import { useWishlist } from
-  "../../context/WishlistContext";
+import { useWishlist } from "../../context/useWishlist";
 
 import { products } from "../../data/products";
 

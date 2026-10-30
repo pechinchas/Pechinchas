@@ -2,8 +2,8 @@ import { useEffect } from "react";
 
 import { products } from "../../data/products";
 
-import { useAuth } from "../../context/AuthContext";
-import { useWishlist } from "../../context/WishlistContext";
+import { useAuth } from "../../context/useAuth";
+import { useWishlist } from "../../context/useWishlist";
 import { useFinance } from "../../context/FinanceContext";
 
 import { useNotifications } from

@@ -22,8 +22,16 @@ function OffersFeed() {
   const [activeTab, setActiveTab] =
     useState("for-you");
 
-  const [visibleCount, setVisibleCount] =
-    useState(POSTS_PER_LOAD);
+const [visibleCount, setVisibleCount] =
+  useState({
+    tab: "for-you",
+    count: POSTS_PER_LOAD,
+  });
+
+const currentVisibleCount =
+  visibleCount.tab === activeTab
+    ? visibleCount.count
+    : POSTS_PER_LOAD;
 
   const loaderRef = useRef(null);
 
@@ -61,45 +69,47 @@ function OffersFeed() {
     followedStores,
     postsWithProducts,
   ]);
-    const visiblePosts =
-    filteredPosts.slice(
-      0,
-      visibleCount
-    );
+    const visiblePosts = filteredPosts.slice(
+  0,
+  currentVisibleCount
+);
 
+  
   useEffect(() => {
-    const loader =
-      loaderRef.current;
+    const loader = loaderRef.current;
 
     if (!loader) {
       return;
     }
 
-    const observer =
-      new IntersectionObserver(
-        (entries) => {
-          const firstEntry =
-            entries[0];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const firstEntry = entries[0];
 
-          if (
-            firstEntry.isIntersecting &&
-            visibleCount <
-              filteredPosts.length
-          ) {
-            setVisibleCount(
-              (current) =>
-                Math.min(
-                  current +
-                    POSTS_PER_LOAD,
-                  filteredPosts.length
-                )
-            );
-          }
-        },
-        {
-          rootMargin: "300px",
+        if (
+          firstEntry.isIntersecting &&
+          currentVisibleCount < filteredPosts.length
+        ) {
+          setVisibleCount((current) => {
+            const countForActiveTab =
+              current.tab === activeTab
+                ? current.count
+                : POSTS_PER_LOAD;
+
+            return {
+              tab: activeTab,
+              count: Math.min(
+                countForActiveTab + POSTS_PER_LOAD,
+                filteredPosts.length
+              ),
+            };
+          });
         }
-      );
+      },
+      {
+        rootMargin: "300px",
+      }
+    );
 
     observer.observe(loader);
 
@@ -107,13 +117,12 @@ function OffersFeed() {
       observer.disconnect();
     };
   }, [
-    visibleCount,
+    activeTab,
+    currentVisibleCount,
     filteredPosts.length,
   ]);
 
-    useEffect(() => {
-    setVisibleCount(POSTS_PER_LOAD);
-  }, [activeTab]);
+  
 
     return (
     <main className="offers-feed-page">
@@ -204,10 +213,9 @@ function OffersFeed() {
             ref={loaderRef}
             className="feed-loader"
           >
-            {visibleCount <
-            filteredPosts.length
-              ? "Carregando mais ofertas..."
-              : "Você chegou ao fim das ofertas disponíveis."}
+            {currentVisibleCount < filteredPosts.length
+  ? "Carregando mais ofertas..."
+  : "Você chegou ao fim das ofertas disponíveis."}
           </div>
         </section>
       )}

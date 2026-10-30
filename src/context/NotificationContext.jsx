@@ -7,7 +7,7 @@ import {
 } from "react";
 
 import { supabase } from "../services/supabase";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "./useAuth";
 
 const NotificationContext = createContext(null);
 

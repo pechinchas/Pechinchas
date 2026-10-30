@@ -9,6 +9,8 @@ import { useNotifications } from
   "./NotificationContext";
 import { initialFeedComments } from "../data/feedComments";
 
+/* eslint-disable react-refresh/only-export-components */
+
 const FeedContext = createContext();
 
 export function FeedProvider({ children }) {

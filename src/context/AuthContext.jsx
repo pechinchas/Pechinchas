@@ -1,51 +1,36 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
-
+import { useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
-
-const AuthContext = createContext(null);
+import { AuthContext } from "./AuthContextValue";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
-
-  const [authLoading, setAuthLoading] =
-    useState(true);
-
-  const [profileLoading, setProfileLoading] =
-    useState(true);
-
-  const [profileError, setProfileError] =
-    useState("");
-
-  // Recuperar a sessão e acompanhar login/logout.
+  const [authLoading, setAuthLoading] = useState(true);
+  const [profileLoading, setProfileLoading] = useState(true);
+  const [profileError, setProfileError] = useState("");
 
   useEffect(() => {
     let active = true;
 
-    supabase.auth.getSession().then(
-      ({ data }) => {
-        if (!active) return;
+    async function loadSession() {
+      const { data } = await supabase.auth.getSession();
 
-        setUser(data.session?.user ?? null);
-        setAuthLoading(false);
-      }
-    );
+      if (!active) return;
+
+      setUser(data.session?.user ?? null);
+      setAuthLoading(false);
+    }
+
+    loadSession();
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        if (!active) return;
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!active) return;
 
-        setUser(session?.user ?? null);
-        setAuthLoading(false);
-      }
-    );
+      setUser(session?.user ?? null);
+      setAuthLoading(false);
+    });
 
     return () => {
       active = false;
@@ -53,25 +38,28 @@ export function AuthProvider({ children }) {
     };
   }, []);
 
-  // Buscar o perfil do usuário autenticado.
-
   useEffect(() => {
     if (authLoading) return;
 
-    if (!user) {
-      setProfile(null);
-      setProfileError("");
-      setProfileLoading(false);
-      return;
-    }
-
     let active = true;
 
-    setProfile(null);
-    setProfileLoading(true);
-    setProfileError("");
+    if (!user) {
+      queueMicrotask(() => {
+        if (!active) return;
+        setProfile(null);
+        setProfileError("");
+        setProfileLoading(false);
+      });
+
+      return () => {
+        active = false;
+      };
+    }
 
     async function loadProfile() {
+      setProfileLoading(true);
+      setProfileError("");
+
       const { data, error } = await supabase
         .from("profiles")
         .select(
@@ -97,7 +85,7 @@ export function AuthProvider({ children }) {
     return () => {
       active = false;
     };
-  }, [user?.id, authLoading]);
+  }, [user, authLoading]);
 
   async function updateProfile(changes) {
     if (!user) {
@@ -113,21 +101,16 @@ export function AuthProvider({ children }) {
       )
       .single();
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
     setProfile(data);
-
     return data;
   }
 
   async function signOut() {
     const { error } = await supabase.auth.signOut();
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
   }
 
   return (
@@ -145,16 +128,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error(
-      "useAuth deve ser usado dentro de AuthProvider."
-    );
-  }
-
-  return context;
 }

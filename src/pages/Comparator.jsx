@@ -8,7 +8,7 @@ import ComparisonTable from "../components/comparator/ComparisonTable";
 import ProductSelector from "../components/comparator/ProductSelector";
 import { useWishlist } from "../context/useWishlist";
 import { useComparator } from "../context/ComparatorContext";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 
 const defaultAttributes = [
   "price",
@@ -59,16 +59,11 @@ function Comparator() {
 
   // Limpa a escolha se o produto escolhido for removido
   // da lista de produtos selecionados.
-  useEffect(() => {
-    if (
-      chosenProductId !== null &&
-      !selectedProducts.some(
-        (product) => product.id === chosenProductId
-      )
-    ) {
-      setChosenProductId(null);
-    }
-  }, [selectedProducts, chosenProductId]);
+  const activeChosenProductId = selectedProducts.some(
+  (product) => product.id === chosenProductId
+)
+  ? chosenProductId
+  : null;
 
   function handleChooseProduct(productId) {
     if (chosenProductId === productId) {
@@ -81,7 +76,7 @@ function Comparator() {
 
   function handlePlanChosenProduct() {
     const chosenProduct = selectedProducts.find(
-      (product) => product.id === chosenProductId
+      (product) => product.id === activeChosenProductId
     );
 
     if (!chosenProduct) {
