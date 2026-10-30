@@ -1,6 +1,8 @@
 import { useAuth } from "../../context/useAuth";
 import { useNavigate } from "react-router-dom";
 import { useWishlist } from "../../context/useWishlist";
+import { useNotifications } from
+  "../../context/NotificationContext";
 
 import {
   Bell,
@@ -18,6 +20,8 @@ import { useComparator } from "../../context/ComparatorContext";
 
 function Navbar() {
   const navigate = useNavigate();
+
+  const { unreadCount } = useNotifications();
 
   const { user, profile } = useAuth();
 
@@ -46,10 +50,22 @@ function Navbar() {
         >
           <button
             type="button"
-            onClick={() => navigate("/notificacoes")}
+            className="notification-nav-button"
+            onClick={() =>
+              navigate("/notificacoes")
+            }
           >
             <Bell size={20} />
+
             <span>Notificações</span>
+
+            {unreadCount > 0 && (
+              <strong className="notification-counter">
+                {unreadCount > 99
+                  ? "99+"
+                  : unreadCount}
+              </strong>
+            )}
           </button>
 
           <button

@@ -14,7 +14,7 @@ import Onboarding from "./pages/Onboarding";
 import Profile from "./pages/Profile";
 import RequireAuth from "./components/auth/RequireAuth";
 import FinanceDashboard from "./pages/FinanceDashboard";
-
+import Notifications from "./pages/Notifications";
 
 function App() {
   return (
@@ -56,9 +56,14 @@ function App() {
         />
 
         <Route
-          path="/notificacoes"
-          element={<ComingSoon title="Notificações" />}
-        />
+  path="/notificacoes"
+
+  element={
+    <RequireAuth>
+      <Notifications />
+    </RequireAuth>
+  }
+/>
 
         <Route
           path="/comparador"

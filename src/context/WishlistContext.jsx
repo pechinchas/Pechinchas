@@ -1,4 +1,6 @@
+
 import { useAuth } from "./useAuth";
+import { useNotifications } from "./NotificationContext";
 
 import {
   useEffect,
@@ -9,6 +11,7 @@ import { WishlistContext } from "./WishlistContextValue";
 
 export function WishlistProvider({ children }) {
   const { user } = useAuth();
+  const { logActivity } = useNotifications();
 
   const wishlistStorageKey =
     `pechinchas-wishlist:${user?.id ?? "guest"}`;
@@ -63,6 +66,13 @@ export function WishlistProvider({ children }) {
           )
         );
 
+        void logActivity({
+          action: "wishlist_added",
+          summary:
+            `Salvou na Lista de Desejos: ${product.name}`,
+          targetPath: `/produto/${product.id}`,
+        }).catch(console.error);
+
         return {
           success: true,
           message:
@@ -91,6 +101,13 @@ export function WishlistProvider({ children }) {
       newItem,
     ]);
 
+    void logActivity({
+      action: "wishlist_added",
+      summary:
+        `Salvou na Lista de Desejos: ${product.name}`,
+      targetPath: `/produto/${product.id}`,
+    }).catch(console.error);
+
     return {
       success: true,
       message: planned
@@ -100,11 +117,24 @@ export function WishlistProvider({ children }) {
   }
 
   function removeFromWishlist(productId) {
+    const removedItem = wishlistItems.find(
+      (item) => item.product.id === productId
+    );
+
     setWishlistItems((current) =>
       current.filter(
         (item) => item.product.id !== productId
       )
     );
+
+    if (removedItem) {
+      void logActivity({
+        action: "wishlist_removed",
+        summary:
+          `Removeu da Lista de Desejos: ${removedItem.product.name}`,
+        targetPath: "/lista-de-desejos",
+      }).catch(console.error);
+    }
   }
 
   function updateWishlistItem(

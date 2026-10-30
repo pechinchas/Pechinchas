@@ -5,6 +5,8 @@ import {
   useState,
 } from "react";
 
+import { useNotifications } from
+  "./NotificationContext";
 import { initialFeedComments } from "../data/feedComments";
 
 /* eslint-disable react-refresh/only-export-components */
@@ -12,6 +14,8 @@ import { initialFeedComments } from "../data/feedComments";
 const FeedContext = createContext();
 
 export function FeedProvider({ children }) {
+  const { logActivity } = useNotifications();
+
   const [followedStores, setFollowedStores] =
     useState(() => {
       try {
@@ -42,6 +46,9 @@ export function FeedProvider({ children }) {
   }
 
   function toggleFollowStore(store) {
+    const following =
+      followedStores.includes(store);
+
     setFollowedStores((current) => {
       if (current.includes(store)) {
         return current.filter(
@@ -51,6 +58,19 @@ export function FeedProvider({ children }) {
 
       return [...current, store];
     });
+
+    void logActivity({
+      action: following
+        ? "store_unfollowed"
+        : "store_followed",
+
+      summary: following
+        ? `Deixou de seguir a loja ${store}`
+        : `Começou a seguir a loja ${store}`,
+
+      targetPath:
+        `/loja/${encodeURIComponent(store)}`,
+    }).catch(console.error);
   }
 
   function addComment(postId, text) {

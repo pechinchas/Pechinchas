@@ -1,3 +1,4 @@
+
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -16,6 +17,7 @@ import "./styles/wishlist.css";
 import "./styles/feed.css";
 import "./styles/auth.css";
 import "./styles/finance.css";
+import "./styles/notifications.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
