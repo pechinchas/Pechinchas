@@ -1,10 +1,12 @@
 
+
 import AdBanner from "../components/home/AdBanner";
 import CompareBanner from "../components/home/CompareBanner";
 import FeaturedStores from "../components/home/FeaturedStores";
-import HeroBanner from "../components/home/HeroBanner";
 import ProductSection from "../components/home/ProductSection";
 import QuickActions from "../components/home/QuickActions";
+import HomeCarousel from "../components/home/HomeCarousel";
+
 import { products } from "../data/products";
 import { useAuth } from "../context/useAuth";
 import { rankProducts } from "../utils/recommendations";
@@ -22,7 +24,7 @@ function Home() {
 
   return (
     <main className="home-page">
-      <HeroBanner />
+      <HomeCarousel />
 
       <QuickActions />
 

@@ -1,26 +1,48 @@
 export const products = [
   {
-    id: 1,
-    name: "Fone Bluetooth JBL Tune 770NC",
-    category: "Eletrônicos",
-    brand: "JBL",
-    store: "Amazon",
-    oldPrice: 499,
-    price: 279,
-    discount: 44,
-    rating: 4.8,
-    reviews: 2341,
-    freeShipping: true,
-    image: "/products/fone-jbl.png",
-    description: "Fone de ouvido Bluetooth com cancelamento de ruído, bateria de longa duração e conexão sem fio.",
-    specifications: {
-      Conectividade: "Bluetooth",
-      Tipo: "Over-ear",
-      Microfone: "Integrado",
-      Bateria: "Até 70 horas",
-      Cor: "Preto",
+  id: 1,
+  name: "Fone Bluetooth JBL Tune 770NC",
+  category: "Eletrônicos",
+  brand: "JBL",
+  store: "Amazon",
+  oldPrice: 499,
+  price: 279,
+  discount: 44,
+  rating: 4.8,
+  reviews: 2341,
+  freeShipping: true,
+
+  image: "/products/fone-jbl.png",
+
+  media: [
+    {
+      type: "image",
+      src: "/products/fone-jbl.png",
+      alt: "Vista frontal do fone JBL",
     },
+    {
+      type: "image",
+      src: "/products/fone-jbl-lateral.jpg",
+      alt: "Vista lateral do fone JBL",
+    },
+    {
+      type: "video",
+      src: "/products/fone-jbl-demo.mp4",
+      poster: "/products/fone-jbl.png",
+    },
+  ],
+
+  description:
+    "Fone de ouvido Bluetooth com cancelamento de ruído, bateria de longa duração e conexão sem fio.",
+
+  specifications: {
+    Conectividade: "Bluetooth",
+    Tipo: "Over-ear",
+    Microfone: "Integrado",
+    Bateria: "Até 70 horas",
+    Cor: "Preto",
   },
+},
   {
     id: 2,
     name: "Fone Bluetooth Sony WH-1000XM4",

@@ -1,3 +1,4 @@
+
 export const feedPosts = [
   {
     id: 1,
@@ -17,8 +18,8 @@ export const feedPosts = [
   {
     id: 2,
     productId: 2,
-    store: "Magazine Luiza",
-    storeUsername: "@magazineluiza",
+    store: "Americanas",
+    storeUsername: "@americanas",
     mediaType: "video",
     media: "/feed/videos/smartphone-demo.mp4",
     poster: "/feed/images/smartphone-oferta.jpg",
@@ -33,8 +34,8 @@ export const feedPosts = [
   {
     id: 3,
     productId: 3,
-    store: "Mercado Livre",
-    storeUsername: "@mercadolivre",
+    store: "Magazine Luiza",
+    storeUsername: "@magazineluiza",
     mediaType: "image",
     media: "/feed/images/setup-gamer.jpg",
     caption:
@@ -48,8 +49,8 @@ export const feedPosts = [
   {
     id: 4,
     productId: 4,
-    store: "Amazon",
-    storeUsername: "@amazon",
+    store: "Americanas",
+    storeUsername: "@americanas",
     mediaType: "image",
     media: "/feed/images/cozinha-oferta.jpg",
     caption:

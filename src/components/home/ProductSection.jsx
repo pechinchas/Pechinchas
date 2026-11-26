@@ -7,7 +7,7 @@ function ProductSection({ title, products }) {
         <h2>{title}</h2>
       </div>
 
-      <div className="product-grid">
+      <div className="product-grid pech-product-grid">
         {products.map((product) => (
           <ProductCard
             key={product.id}

@@ -1,8 +1,13 @@
+
 import {
-  ArrowUp,
+  ChevronDown,
+  ChevronUp,
   Flame,
   Users,
+  X,
 } from "lucide-react";
+
+import { useNavigate } from "react-router-dom";
 
 import {
   useEffect,
@@ -16,34 +21,51 @@ import FeedPost from "../components/feed/FeedPost";
 import { feedPosts } from "../data/feedPosts";
 import { products } from "../data/products";
 import { useFeed } from "../context/FeedContext";
+
 const POSTS_PER_LOAD = 5;
 
 function OffersFeed() {
-  const [activeTab, setActiveTab] =
-    useState("for-you");
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState("for-you");
 
-const [visibleCount, setVisibleCount] =
-  useState({
+  const [activePostId, setActivePostId] = useState(null);
+
+  const [visibleCount, setVisibleCount] = useState({
     tab: "for-you",
     count: POSTS_PER_LOAD,
   });
 
-const currentVisibleCount =
-  visibleCount.tab === activeTab
-    ? visibleCount.count
-    : POSTS_PER_LOAD;
+  const currentVisibleCount =
+    visibleCount.tab === activeTab
+      ? visibleCount.count
+      : POSTS_PER_LOAD;
 
   const loaderRef = useRef(null);
+  const viewportRef = useRef(null);
 
-  const {
-    followedStores,
-  } = useFeed();
-    const postsWithProducts = useMemo(() => {
+  const { followedStores } = useFeed();
+
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+      const viewport = viewportRef.current;
+      if (!viewport) return;
+      event.preventDefault();
+      viewport.scrollBy({
+        top: (event.key === "ArrowDown" ? 1 : -1) * viewport.clientHeight,
+        behavior: "smooth",
+      });
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const postsWithProducts = useMemo(() => {
     return feedPosts
       .map((post) => {
         const product = products.find(
-          (item) =>
-            item.id === post.productId
+          (item) => item.id === post.productId
         );
 
         return {
@@ -53,13 +75,11 @@ const currentVisibleCount =
       })
       .filter((post) => post.product);
   }, []);
-    const filteredPosts = useMemo(() => {
+
+  const filteredPosts = useMemo(() => {
     if (activeTab === "following") {
-      return postsWithProducts.filter(
-        (post) =>
-          followedStores.includes(
-            post.store
-          )
+      return postsWithProducts.filter((post) =>
+        followedStores.includes(post.store)
       );
     }
 
@@ -69,16 +89,18 @@ const currentVisibleCount =
     followedStores,
     postsWithProducts,
   ]);
-    const visiblePosts = filteredPosts.slice(
-  0,
-  currentVisibleCount
-);
 
-  
+  const visiblePosts = filteredPosts.slice(
+    0,
+    currentVisibleCount
+  );
+
+  // Carregamento progressivo dentro do contêiner
   useEffect(() => {
     const loader = loaderRef.current;
+    const viewport = viewportRef.current;
 
-    if (!loader) {
+    if (!loader || !viewport) {
       return;
     }
 
@@ -107,7 +129,8 @@ const currentVisibleCount =
         }
       },
       {
-        rootMargin: "300px",
+        root: viewport,
+        rootMargin: "200px",
       }
     );
 
@@ -122,10 +145,68 @@ const currentVisibleCount =
     filteredPosts.length,
   ]);
 
-  
+  // Identifica a publicação predominante na área de rolagem
+  useEffect(() => {
+    const viewport = viewportRef.current;
 
-    return (
+    if (!viewport) return;
+
+    const elements = viewport.querySelectorAll(
+      "[data-feed-id]"
+    );
+
+    if (elements.length === 0) {
+      setActivePostId(null);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const mostVisible = entries
+          .filter(
+            (entry) =>
+              entry.isIntersecting &&
+              entry.intersectionRatio >= 0.6
+          )
+          .sort(
+            (a, b) =>
+              b.intersectionRatio -
+              a.intersectionRatio
+          )[0];
+
+        if (mostVisible) {
+          setActivePostId(
+            Number(mostVisible.target.dataset.feedId)
+          );
+        }
+      },
+      {
+        root: viewport,
+        threshold: [0.6, 0.8, 1],
+      }
+    );
+
+    elements.forEach((element) =>
+      observer.observe(element)
+    );
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [visiblePosts, activeTab]);
+
+  return (
     <main className="offers-feed-page">
+      <button
+        type="button"
+        className="feed-exit-button"
+        onClick={() => navigate("/")}
+        aria-label="Sair do feed de ofertas"
+        title="Sair do feed"
+      >
+        <X size={22} />
+      </button>
+
       <header className="feed-page-header">
         <div>
           <span className="feed-eyebrow">
@@ -135,10 +216,7 @@ const currentVisibleCount =
 
           <h1>Feed de ofertas</h1>
 
-          <p>
-            Descubra produtos, acompanhe lojas
-            e encontre oportunidades de compra.
-          </p>
+          <p>Deslize para descobrir a próxima oferta</p>
         </div>
       </header>
 
@@ -149,13 +227,12 @@ const currentVisibleCount =
         <button
           type="button"
           className={
-            activeTab === "for-you"
-              ? "active"
-              : ""
+            activeTab === "for-you" ? "active" : ""
           }
-          onClick={() =>
-            setActiveTab("for-you")
-          }
+          onClick={() => {
+            setActiveTab("for-you");
+            setActivePostId(null);
+          }}
         >
           <Flame size={18} />
           Para você
@@ -164,19 +241,19 @@ const currentVisibleCount =
         <button
           type="button"
           className={
-            activeTab === "following"
-              ? "active"
-              : ""
+            activeTab === "following" ? "active" : ""
           }
-          onClick={() =>
-            setActiveTab("following")
-          }
+          onClick={() => {
+            setActiveTab("following");
+            setActivePostId(null);
+          }}
         >
           <Users size={18} />
           Seguindo
         </button>
       </nav>
-            {visiblePosts.length === 0 ? (
+
+      {visiblePosts.length === 0 ? (
         <section className="empty-feed">
           <Users size={48} />
 
@@ -192,20 +269,23 @@ const currentVisibleCount =
 
           <button
             type="button"
-            onClick={() =>
-              setActiveTab("for-you")
-            }
+            onClick={() => setActiveTab("for-you")}
           >
             Explorar ofertas
           </button>
         </section>
       ) : (
-        <section className="feed-stream">
+        <section
+          className="feed-stream pech-reels-viewport"
+          ref={viewportRef}
+          aria-label="Feed vertical de ofertas"
+        >
           {visiblePosts.map((post) => (
             <FeedPost
               key={post.id}
               post={post}
               product={post.product}
+              isActive={activePostId === post.id}
             />
           ))}
 
@@ -214,24 +294,31 @@ const currentVisibleCount =
             className="feed-loader"
           >
             {currentVisibleCount < filteredPosts.length
-  ? "Carregando mais ofertas..."
-  : "Você chegou ao fim das ofertas disponíveis."}
+              ? "Carregando mais ofertas..."
+              : "Você chegou ao fim das ofertas disponíveis."}
           </div>
         </section>
       )}
-            <button
-        type="button"
-        className="back-to-top-button"
-        onClick={() =>
-          window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-          })
-        }
-        aria-label="Voltar ao topo"
-      >
-        <ArrowUp size={20} />
-      </button>
+
+      <div className="feed-step-controls" aria-label="Navegar pelas ofertas">
+        <button
+          type="button"
+          onClick={() => viewportRef.current?.scrollBy({ top: -viewportRef.current.clientHeight, behavior: "smooth" })}
+          aria-label="Oferta anterior"
+          title="Oferta anterior"
+        >
+          <ChevronUp size={22} />
+        </button>
+        <button
+          type="button"
+          onClick={() => viewportRef.current?.scrollBy({ top: viewportRef.current.clientHeight, behavior: "smooth" })}
+          aria-label="Próxima oferta"
+          title="Próxima oferta"
+        >
+          <ChevronDown size={22} />
+        </button>
+      </div>
+
     </main>
   );
 }

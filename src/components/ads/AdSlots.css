@@ -1,0 +1,32 @@
+
+.pech-ad-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 150px;
+  margin: 30px 0;
+  padding: 24px;
+  border: 1px dashed var(--border-soft);
+  border-radius: 16px;
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+.pech-ad-slot-label {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.pech-ad-slot-content strong {
+  color: var(--text-main);
+}
+
+.pech-ad-slot-content p {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

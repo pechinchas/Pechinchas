@@ -31,8 +31,31 @@ export function FeedProvider({ children }) {
       }
     });
 
-  const [comments, setComments] =
-    useState(initialFeedComments);
+  const [comments, setComments] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("pechinchas-feed-comments") || "null") || initialFeedComments;
+    } catch { return initialFeedComments; }
+  });
+  const [likedPosts, setLikedPosts] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("pechinchas-feed-likes") || "[]"); }
+    catch { return []; }
+  });
+
+  useEffect(() => {
+    localStorage.setItem("pechinchas-feed-comments", JSON.stringify(comments));
+  }, [comments]);
+
+  useEffect(() => {
+    localStorage.setItem("pechinchas-feed-likes", JSON.stringify(likedPosts));
+  }, [likedPosts]);
+
+  function isLiked(postId) { return likedPosts.includes(postId); }
+
+  function toggleLike(postId) {
+    setLikedPosts((current) => current.includes(postId)
+      ? current.filter((id) => id !== postId)
+      : [...current, postId]);
+  }
 
   useEffect(() => {
     localStorage.setItem(
@@ -101,6 +124,9 @@ export function FeedProvider({ children }) {
       value={{
         followedStores,
         comments,
+        likedPosts,
+        isLiked,
+        toggleLike,
         isFollowing,
         toggleFollowStore,
         addComment,
