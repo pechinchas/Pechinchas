@@ -1,10 +1,10 @@
-import { Route, Routes } from "react-router-dom";
+
+import { Route, Routes, Navigate } from "react-router-dom";
 
 import OffersFeed from "./pages/OffersFeed";
 import SearchResults from "./pages/SearchResults";
 import Layout from "./components/layout/Layout";
 import Category from "./pages/Category";
-import ComingSoon from "./pages/ComingSoon";
 import Home from "./pages/Home";
 import ProductDetails from "./pages/ProductDetails";
 import Comparator from "./pages/Comparator";
@@ -15,89 +15,94 @@ import Profile from "./pages/Profile";
 import RequireAuth from "./components/auth/RequireAuth";
 import FinanceDashboard from "./pages/FinanceDashboard";
 import Notifications from "./pages/Notifications";
+import ScrollToTop from "./components/layout/ScrollToTop";
 
 function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-      <Route
-  path="/entrar"
-  element={<AuthPage />}
-/>
+    <>
+      <ScrollToTop />
 
-<Route
-  path="/cadastro"
-  element={<AuthPage initialMode="signup" />}
-/>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/entrar" element={<AuthPage />} />
 
-<Route
-  path="/interesses"
-  element={
-    <RequireAuth>
-      <Onboarding />
-    </RequireAuth>
-  }
-/>
+          <Route
+            path="/cadastro"
+            element={<AuthPage initialMode="signup" />}
+          />
 
-<Route
-  path="/perfil"
-  element={
-    <RequireAuth>
-      <Profile />
-    </RequireAuth>
-  }
-/>
+          <Route
+            path="/interesses"
+            element={
+              <RequireAuth>
+                <Onboarding />
+              </RequireAuth>
+            }
+          />
 
-        <Route path="/" element={<Home />} />
+          <Route
+            path="/perfil"
+            element={
+              <RequireAuth>
+                <Profile />
+              </RequireAuth>
+            }
+          />
 
-        <Route
-          path="/categoria/:category"
-          element={<Category />}
-        />
+          <Route path="/" element={<Home />} />
 
-        <Route
-  path="/notificacoes"
+          <Route
+            path="/categoria/:category"
+            element={<Category />}
+          />
 
-  element={
-    <RequireAuth>
-      <Notifications />
-    </RequireAuth>
-  }
-/>
+          <Route
+            path="/notificacoes"
+            element={
+              <RequireAuth>
+                <Notifications />
+              </RequireAuth>
+            }
+          />
 
-        <Route
-          path="/comparador"
-          element={<Comparator />}
-        />
+          <Route path="/comparador" element={<Comparator />} />
 
-        <Route
-          path="/financas"
-          element={<FinanceDashboard />}
-        />
+          <Route path="/financas" element={<FinanceDashboard />} />
 
-        <Route
-  path="/lista-de-desejos"
-  element={<Wishlist />}
-/>
+          <Route
+            path="/lista-de-desejos"
+            element={<Wishlist />}
+          />
 
+          <Route
+            path="/pesquisa"
+            element={<SearchResults />}
+          />
 
-        <Route
-          path="/pesquisa"
-          element={<SearchResults />}
-        />
-             
-        <Route
-  path="/feed"
-  element={<OffersFeed />}
-/>
+          <Route path="/feed" element={<OffersFeed />} />
 
-        <Route
-          path="/produto/:id"
-          element={<ProductDetails />}
-        />
-      </Route>
-    </Routes>
+          <Route
+            path="/produto/:id"
+            element={<ProductDetails />}
+          />
+
+          {/* Redirecionamentos de compatibilidade */}
+          <Route
+            path="/desejos"
+            element={
+              <Navigate to="/lista-de-desejos" replace />
+            }
+          />
+
+          <Route
+            path="/ofertas"
+            element={<Navigate to="/feed" replace />}
+          />
+        </Route>
+      </Routes>
+    </>
   );
 }
 
 export default App;
+

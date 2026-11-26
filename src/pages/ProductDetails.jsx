@@ -1,3 +1,4 @@
+
 import {
   ExternalLink,
   Heart,
@@ -12,30 +13,37 @@ import {
   useParams,
 } from "react-router-dom";
 
+import ProductStoreSummary from "../components/product/ProductStoreSummary";
+import ProductGallery from "../components/product/ProductGallery";
 import ProductReviews from "../components/product/ProductReviews";
 import ProductSpecifications from "../components/product/ProductSpecifications";
 import SimilarProducts from "../components/product/SimilarProducts";
+import AdSlot from "../components/ads/AdSlots.jsx";
+
 import { products } from "../data/products";
 import { reviews } from "../data/reviews";
+
 import { formatCurrency } from "../utils/formatCurrency";
+
 import { useComparator } from "../context/ComparatorContext";
 import { useWishlist } from "../context/useWishlist";
 
 function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
+
   const { addProduct } = useComparator();
 
   const {
-  addToWishlist,
-  isInWishlist,
-} = useWishlist();
+    addToWishlist,
+    isInWishlist,
+  } = useWishlist();
 
   const product = products.find(
     (item) => item.id === Number(id)
   );
 
-    if (!product) {
+  if (!product) {
     return (
       <main className="product-not-found">
         <h1>Produto não encontrado</h1>
@@ -65,13 +73,13 @@ function ProductDetails() {
     )
     .slice(0, 4);
 
-      function handleSave() {
-  const result = addToWishlist(product, {
-    source: "product",
-  });
+  function handleSave() {
+    const result = addToWishlist(product, {
+      source: "product",
+    });
 
-  window.alert(result.message);
-}
+    window.alert(result.message);
+  }
 
   function handleCompare() {
     const result = addProduct(product);
@@ -89,7 +97,7 @@ function ProductDetails() {
     );
   }
 
-    return (
+  return (
     <main className="product-details-page">
       <nav className="breadcrumb">
         <Link to="/">Home</Link>
@@ -106,13 +114,7 @@ function ProductDetails() {
       </nav>
 
       <section className="product-main">
-        <div className="product-gallery">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="product-main-image"
-          />
-        </div>
+        <ProductGallery product={product} />
 
         <div className="product-summary">
           <div className="product-meta">
@@ -163,6 +165,7 @@ function ProductDetails() {
 
               <div>
                 <strong>Frete grátis</strong>
+
                 <span>
                   Consulte condições e disponibilidade na loja.
                 </span>
@@ -170,7 +173,7 @@ function ProductDetails() {
             </div>
           )}
 
-        <div className="product-actions">
+          <div className="product-actions">
             <button
               type="button"
               className="store-button"
@@ -181,24 +184,24 @@ function ProductDetails() {
             </button>
 
             <button
-  type="button"
-  className="secondary-product-button"
-  onClick={handleSave}
-  disabled={isInWishlist(product.id)}
->
-  <Heart
-    size={19}
-    fill={
-      isInWishlist(product.id)
-        ? "currentColor"
-        : "none"
-    }
-  />
+              type="button"
+              className="secondary-product-button"
+              onClick={handleSave}
+              disabled={isInWishlist(product.id)}
+            >
+              <Heart
+                size={19}
+                fill={
+                  isInWishlist(product.id)
+                    ? "currentColor"
+                    : "none"
+                }
+              />
 
-  {isInWishlist(product.id)
-    ? "Salvo"
-    : "Salvar"}
-</button>
+              {isInWishlist(product.id)
+                ? "Salvo"
+                : "Salvar"}
+            </button>
 
             <button
               type="button"
@@ -217,7 +220,7 @@ function ProductDetails() {
         </div>
       </section>
 
-    <section className="product-section">
+      <section className="product-section">
         <h2>Sobre o produto</h2>
 
         <p className="product-description">
@@ -229,28 +232,15 @@ function ProductDetails() {
         specifications={product.specifications}
       />
 
-      <aside
-        className="product-ad"
-        aria-label="Espaço publicitário"
-      >
-        <span>PUBLICIDADE</span>
+      {/* Espaço publicitário da página de produto */}
+      <AdSlot placement="product" />
 
-        <div>
-          <strong>Espaço para anúncio</strong>
+      <ProductReviews reviews={productReviews} />
 
-          <p>
-            Área reservada para campanhas ou ofertas patrocinadas.
-          </p>
-        </div>
-      </aside>
+      <SimilarProducts products={similarProducts} />
 
-            <ProductReviews
-        reviews={productReviews}
-      />
-
-      <SimilarProducts
-        products={similarProducts}
-      />
+      <ProductStoreSummary product={product} />
+      
     </main>
   );
 }

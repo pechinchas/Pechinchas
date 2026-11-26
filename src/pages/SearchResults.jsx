@@ -1,8 +1,10 @@
+
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import NoResults from "../components/search/NoResults";
 import SearchFilters from "../components/search/SearchFilters";
+import SearchFiltersLayout from "../components/search/SearchFiltersLayout";
 import ProductCard from "../components/ui/ProductCard";
 import { products } from "../data/products";
 
@@ -15,13 +17,19 @@ const initialFilters = {
   freeShipping: false,
 };
 
+function normalizeText(text) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 function SearchResults() {
   const [searchParams] = useSearchParams();
 
   const searchTerm = searchParams.get("q") || "";
 
   const [filters, setFilters] = useState(initialFilters);
-
   const [sortBy, setSortBy] = useState("relevance");
 
   const categories = [
@@ -33,16 +41,14 @@ function SearchResults() {
   ];
 
   const filteredProducts = useMemo(() => {
-    const normalizedSearch = normalizeText(
-  searchTerm.trim()
-);
+    const normalizedSearch = normalizeText(searchTerm.trim());
 
     const result = products.filter((product) => {
       const searchableText = normalizeText(`
         ${product.name}
         ${product.category}
         ${product.store}
-        `);
+      `);
 
       const matchesSearch =
         !normalizedSearch ||
@@ -67,8 +73,7 @@ function SearchResults() {
         product.rating >= Number(filters.minRating);
 
       const matchesShipping =
-        !filters.freeShipping ||
-        product.freeShipping;
+        !filters.freeShipping || product.freeShipping;
 
       return (
         matchesSearch &&
@@ -102,18 +107,11 @@ function SearchResults() {
     });
   }, [searchTerm, filters, sortBy]);
 
-  function normalizeText(text) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-}
-
-    function clearFilters() {
+  function clearFilters() {
     setFilters(initialFilters);
   }
 
-    return (
+  return (
     <main className="search-page">
       <header className="search-page-header">
         <div>
@@ -131,49 +129,33 @@ function SearchResults() {
         </div>
 
         <div className="sort-control">
-          <label htmlFor="sort">
-            Ordenar por
-          </label>
+          <label htmlFor="sort">Ordenar por</label>
 
           <select
             id="sort"
             value={sortBy}
-            onChange={(event) =>
-              setSortBy(event.target.value)
-            }
+            onChange={(event) => setSortBy(event.target.value)}
           >
-            <option value="relevance">
-              Relevância
-            </option>
-
-            <option value="lowest-price">
-              Menor preço
-            </option>
-
-            <option value="highest-price">
-              Maior preço
-            </option>
-
-            <option value="highest-rating">
-              Melhor avaliação
-            </option>
-
-            <option value="highest-discount">
-              Maior desconto
-            </option>
+            <option value="relevance">Relevância</option>
+            <option value="lowest-price">Menor preço</option>
+            <option value="highest-price">Maior preço</option>
+            <option value="highest-rating">Melhor avaliação</option>
+            <option value="highest-discount">Maior desconto</option>
           </select>
         </div>
       </header>
 
-      <div className="search-layout">
-        <SearchFilters
-          filters={filters}
-          setFilters={setFilters}
-          categories={categories}
-          stores={stores}
-          onClear={clearFilters}
-        />
-
+      <SearchFiltersLayout
+        sidebar={
+          <SearchFilters
+            filters={filters}
+            setFilters={setFilters}
+            categories={categories}
+            stores={stores}
+            onClear={clearFilters}
+          />
+        }
+      >
         <section className="search-results">
           {filteredProducts.length > 0 ? (
             <div className="search-product-grid">
@@ -191,7 +173,7 @@ function SearchResults() {
             />
           )}
         </section>
-      </div>
+      </SearchFiltersLayout>
     </main>
   );
 }

@@ -185,3 +185,20 @@
     flex-direction: column;
   }
 }
+/* Acabamento compartilhado: reduz o branco puro e reforça as cores da marca */
+.site-header { background: rgba(248, 251, 255, .97); backdrop-filter: blur(12px); }
+.search-bar { background: #f0f5fc; border-color: var(--border-soft); }
+.search-bar:focus-within { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(19,86,184,.10); }
+.search-bar button { background: var(--brand-blue); color: #fff; }
+.category-nav { background: #eaf2fc; border-top-color: #dce8f6; }
+.category-nav button:hover { color: var(--brand-blue); }
+.site-footer { background: #e7f0fb; border-top-color: #d3e1f1; }
+
+/* Acabamento da marca em elementos compartilhados */
+.site-header { background: rgba(248,251,255,.97); backdrop-filter: blur(12px); }
+.search-bar { background: #eaf2fc; border-color: var(--border-soft); }
+.search-bar:focus-within { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(19,86,184,.10); }
+.search-bar button { background: var(--brand-blue); color: #fff; }
+.category-nav { background: #e5effb; border-top-color: var(--border-soft); }
+.category-nav button:hover { color: var(--brand-blue); }
+.site-footer { background: #e3eefb; border-top-color: var(--border-soft); }

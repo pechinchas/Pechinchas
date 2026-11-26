@@ -1,12 +1,46 @@
 :root {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Nunito Sans", Arial, Helvetica, sans-serif;
 
+  /* Variáveis antigas - Tutorial 1 */
   --color-background: #ffffff;
   --color-text: #222222;
   --color-muted: #666666;
   --color-border: #e5e5e5;
+
+  /* Identidade visual Pechincha$ */
+  --brand-blue: #1356b8;
+  --brand-blue-dark: #0c397c;
+
+  --brand-green: #16804d;
+  --brand-green-light: #e8f5ed;
+
+  --brand-yellow: #ffdd55;
+  --brand-yellow-dark: #a36a00;
+
+  --brand-red: #bc3540;
+  --brand-red-light: #fff0f1;
+
+  /* Superfícies */
+  --surface-main: #ffffff;
+  --surface-soft: #f5f8fc;
+
+  /* Textos */
+  --text-main: #193244;
+  --text-muted: #667786;
+
+  /* Bordas e dimensões */
+  --border-soft: #dce5ec;
+  --card-radius: 16px;
+  --pech-header-height: 116px;
+
+  /* Compatibilidade com os CSS antigos */
+  --color-background: var(--surface-main);
+  --color-text: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-soft);
 }
 
+/* Configuração geral */
 * {
   box-sizing: border-box;
 }
@@ -15,31 +49,129 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: var(--color-background);
-  color: var(--color-text);
-}
-
+/* Fonte e aparência global */
+body,
 button,
 input,
 select,
 textarea {
-  font: inherit;
+  font-family:
+    "Nunito Sans",
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--surface-soft);
+  color: var(--text-main);
+}
+
+/* Elementos interativos */
+button,
+input,
+select,
+textarea {
+  font-size: inherit;
 }
 
 button {
   cursor: pointer;
 }
 
+/* Imagens */
 img {
   max-width: 100%;
   display: block;
 }
 
+/* Links */
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Identidade visual global Pechincha$: superfícies e estados consistentes */
+:root {
+  color-scheme: light;
+  --surface-main: #ffffff;
+  --surface-soft: #eef4fb;
+  --surface-tint: #e4efff;
+  --brand-blue: #1356b8;
+  --brand-blue-dark: #0c397c;
+  --brand-green: #16804d;
+  --brand-green-light: #e8f5ed;
+  --brand-yellow: #ffdd55;
+  --brand-red: #bc3540;
+  --text-main: #193244;
+  --text-muted: #667786;
+  --border-soft: #d4e0ed;
+  --color-background: var(--surface-soft);
+  --color-text: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-soft);
+}
+
+body { background: var(--surface-soft); color: var(--text-main); }
+::selection { background: #cfe1ff; color: var(--brand-blue-dark); }
+:focus-visible { outline: 3px solid #78aaf2; outline-offset: 2px; }
+
+/* Camada de identidade visual aplicada também aos componentes legados */
+:root {
+  --surface-main: #f8fbff;
+  --surface-soft: #edf4fc;
+  --surface-tint: #e2efff;
+  --text-main: #18334d;
+  --text-muted: #61778d;
+  --border-soft: #d5e3f2;
+  --color-background: var(--surface-soft);
+  --color-text: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border-soft);
+}
+body { background: var(--surface-soft); color: var(--text-main); }
+input, select, textarea { color: var(--text-main); }
+
+
+/* Tokens semânticos compartilhados da identidade Pechincha$ */
+:root {
+  --brand-blue-soft: #e5efff;
+  --brand-yellow-soft: #fff6cf;
+  --surface-card: #f9fbff;
+  --surface-raised: #ffffff;
+  --success: #16804d;
+  --danger: #bc3540;
+  --focus-ring: rgba(19, 86, 184, .28);
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+::selection { background: var(--brand-yellow); color: var(--brand-blue-dark); }
+
+/* Superfícies consistentes nas páginas e módulos existentes */
+.product-card, .similar-product-card, .wishlist-card, .notification-card,
+.review-card, .store-card, .watched-product-card, .finance-summary-card,
+.finance-goal-card, .quick-action-card, .auth-card, .profile-section,
+.product-section, .finance-panel, .finance-section-heading,
+.pech-store-summary, .wishlist-summary, .profile-interests-summary {
+  border-color: var(--border-soft);
+}
+.product-card, .similar-product-card, .wishlist-card, .notification-card,
+.review-card, .store-card, .watched-product-card, .finance-summary-card,
+.finance-goal-card, .quick-action-card, .auth-card, .profile-section,
+.product-section, .finance-panel, .pech-store-summary, .wishlist-summary {
+  background-color: var(--surface-main);
+}
+.product-card:hover, .similar-product-card:hover, .store-card:hover,
+.quick-action-card:hover {
+  border-color: #9bbce8;
+  box-shadow: 0 10px 28px rgba(19, 86, 184, .09);
+}
+.product-card button, .wishlist-card button, .auth-card button,
+.profile-section button, .search-filters button {
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
