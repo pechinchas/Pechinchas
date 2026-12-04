@@ -21,25 +21,14 @@ export function NotificationProvider({ children }) {
   const { user } = useAuth();
   const userId = user?.id;
 
-  const [notifications, setNotifications] =
-    useState([]);
-
-  const [activities, setActivities] =
-    useState([]);
-
-  const [preferences, setPreferences] =
-    useState(defaultPreferences);
-
-  const [loading, setLoading] =
-    useState(true);
-
+  const [notifications, setNotifications] = useState([]);
+  const [activities, setActivities] = useState([]);
+  const [preferences, setPreferences] = useState(defaultPreferences);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const [checkVersion, setCheckVersion] =
-    useState(0); 
+  const [checkVersion, setCheckVersion] = useState(0);
 
   const refreshNotifications = useCallback(async () => {
-
     if (!userId) {
       setNotifications([]);
       setActivities([]);
@@ -48,6 +37,7 @@ export function NotificationProvider({ children }) {
       return;
     }
 
+    setLoading(true);
     setError("");
 
     try {
@@ -94,17 +84,10 @@ export function NotificationProvider({ children }) {
         throw preferencesResult.error;
       }
 
-      setNotifications(
-        notificationsResult.data || []
-      );
-
-      setActivities(
-        activitiesResult.data || []
-      );
-
+      setNotifications(notificationsResult.data || []);
+      setActivities(activitiesResult.data || []);
       setPreferences(
-        preferencesResult.data ||
-        defaultPreferences
+        preferencesResult.data || defaultPreferences
       );
     } catch (caughtError) {
       setError(
@@ -117,15 +100,22 @@ export function NotificationProvider({ children }) {
   }, [userId]);
 
   useEffect(() => {
-    setNotifications([]);
-    setActivities([]);
-    setPreferences(defaultPreferences);
-    setLoading(true);
+    let active = true;
 
-    refreshNotifications();
+    async function init() {
+      if (active) {
+        await refreshNotifications();
+      }
+    }
+
+    init();
+
+    return () => {
+      active = false;
+    };
   }, [refreshNotifications]);
 
-    const createNotification = useCallback(
+  const createNotification = useCallback(
     async ({
       eventKey,
       kind,
@@ -168,7 +158,7 @@ export function NotificationProvider({ children }) {
     [userId]
   );
 
-    async function markAsRead(notificationId) {
+  async function markAsRead(notificationId) {
     if (!userId) return;
 
     const { error: updateError } = await supabase
@@ -213,9 +203,9 @@ export function NotificationProvider({ children }) {
     const { error: deleteError } = await supabase
       .from("user_notifications")
       .update({
-  is_dismissed: true,
-  is_read: true,
-})
+        is_dismissed: true,
+        is_read: true,
+      })
       .eq("id", notificationId)
       .eq("user_id", userId);
 
@@ -228,7 +218,7 @@ export function NotificationProvider({ children }) {
     );
   }
 
-    async function updatePreferences(changes) {
+  async function updatePreferences(changes) {
     if (!userId) {
       throw new Error("Entre na sua conta.");
     }
@@ -260,7 +250,7 @@ export function NotificationProvider({ children }) {
     setPreferences(data);
   }
 
-    const logActivity = useCallback(
+  const logActivity = useCallback(
     async ({
       action,
       summary,
@@ -308,7 +298,7 @@ export function NotificationProvider({ children }) {
     setCheckVersion((current) => current + 1);
   }, []);
 
-    const unreadCount = notifications.filter(
+  const unreadCount = notifications.filter(
     (item) => !item.is_read
   ).length;
 
@@ -344,6 +334,7 @@ export function NotificationProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useNotifications() {
   const context = useContext(NotificationContext);
 

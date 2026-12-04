@@ -1,13 +1,14 @@
-import {
-  useEffect,
-  useState,
-} from "react";
-
+import { useState } from "react";
 import { Play } from "lucide-react";
 
 function ProductGallery({ product }) {
-  const [activeIndex, setActiveIndex] =
-    useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [prevProductId, setPrevProductId] = useState(product.id);
+
+  if (product.id !== prevProductId) {
+    setPrevProductId(product.id);
+    setActiveIndex(0);
+  }
 
   const media =
     Array.isArray(product.media) &&
@@ -23,10 +24,6 @@ function ProductGallery({ product }) {
 
   const activeMedia =
     media[activeIndex] || media[0];
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [product.id]);
 
   return (
     <div className="pech-product-gallery">

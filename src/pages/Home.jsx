@@ -1,5 +1,3 @@
-
-
 import AdBanner from "../components/home/AdBanner";
 import CompareBanner from "../components/home/CompareBanner";
 import FeaturedStores from "../components/home/FeaturedStores";
@@ -7,12 +5,21 @@ import ProductSection from "../components/home/ProductSection";
 import QuickActions from "../components/home/QuickActions";
 import HomeCarousel from "../components/home/HomeCarousel";
 
-import { products } from "../data/products";
+import { useCatalog } from "../context/CatalogContext";
 import { useAuth } from "../context/useAuth";
 import { rankProducts } from "../utils/recommendations";
 
 function Home() {
   const { profile } = useAuth();
+  const { products, loading } = useCatalog();
+
+  if (loading) {
+    return (
+      <main className="home-page">
+        <p>Carregando ofertas...</p>
+      </main>
+    );
+  }
 
   const recommendedProducts = rankProducts(products, profile).slice(0, 4);
 

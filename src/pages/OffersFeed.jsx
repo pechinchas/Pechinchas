@@ -1,4 +1,3 @@
-
 import {
   ChevronDown,
   ChevronUp,
@@ -10,6 +9,7 @@ import {
 import { useNavigate } from "react-router-dom";
 
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -17,34 +17,75 @@ import {
 } from "react";
 
 import FeedPost from "../components/feed/FeedPost";
-
-import { feedPosts } from "../data/feedPosts";
-import { products } from "../data/products";
+import { getCommunityFeed } from "../services/feedService";
 import { useFeed } from "../context/FeedContext";
 
-const POSTS_PER_LOAD = 5;
+const PAGE_SIZE = 10;
 
 function OffersFeed() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("for-you");
-
   const [activePostId, setActivePostId] = useState(null);
 
-  const [visibleCount, setVisibleCount] = useState({
-    tab: "for-you",
-    count: POSTS_PER_LOAD,
-  });
-
-  const currentVisibleCount =
-    visibleCount.tab === activeTab
-      ? visibleCount.count
-      : POSTS_PER_LOAD;
+  const [communityPosts, setCommunityPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
 
   const loaderRef = useRef(null);
   const viewportRef = useRef(null);
 
   const { followedStores } = useFeed();
 
+  // Carregamento inicial
+  useEffect(() => {
+    async function loadInitialPosts() {
+      try {
+        const posts = await getCommunityFeed({
+          from: 0,
+          to: PAGE_SIZE - 1,
+        });
+
+        setCommunityPosts(posts);
+        setHasMore(posts.length === PAGE_SIZE);
+      } catch (error) {
+        console.error("Erro ao carregar Feed:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadInitialPosts();
+  }, []);
+
+  // Carregamento das próximas publicações
+  const loadMoreCommunityPosts = useCallback(async () => {
+    if (loadingMore || !hasMore) return;
+
+    setLoadingMore(true);
+
+    try {
+      const nextPosts = await getCommunityFeed({
+        from: communityPosts.length,
+        to: communityPosts.length + PAGE_SIZE - 1,
+      });
+
+      setCommunityPosts((previous) => [
+        ...previous,
+        ...nextPosts,
+      ]);
+
+      if (nextPosts.length < PAGE_SIZE) {
+        setHasMore(false);
+      }
+    } catch (error) {
+      console.error("Erro ao carregar mais ofertas:", error);
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [communityPosts.length, hasMore, loadingMore]);
+
+  // Navegação pelo teclado (setas para cima e para baixo)
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
@@ -61,46 +102,24 @@ function OffersFeed() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const postsWithProducts = useMemo(() => {
-    return feedPosts
-      .map((post) => {
-        const product = products.find(
-          (item) => item.id === post.productId
-        );
+  const visiblePosts = useMemo(() => {
+    const validPosts = communityPosts.filter((post) => post.product);
 
-        return {
-          ...post,
-          product,
-        };
-      })
-      .filter((post) => post.product);
-  }, []);
-
-  const filteredPosts = useMemo(() => {
     if (activeTab === "following") {
-      return postsWithProducts.filter((post) =>
+      return validPosts.filter((post) =>
         followedStores.includes(post.store)
       );
     }
 
-    return postsWithProducts;
-  }, [
-    activeTab,
-    followedStores,
-    postsWithProducts,
-  ]);
-
-  const visiblePosts = filteredPosts.slice(
-    0,
-    currentVisibleCount
-  );
+    return validPosts;
+  }, [activeTab, followedStores, communityPosts]);
 
   // Carregamento progressivo dentro do contêiner
   useEffect(() => {
     const loader = loaderRef.current;
     const viewport = viewportRef.current;
 
-    if (!loader || !viewport) {
+    if (!loader || !viewport || !hasMore) {
       return;
     }
 
@@ -108,24 +127,8 @@ function OffersFeed() {
       (entries) => {
         const firstEntry = entries[0];
 
-        if (
-          firstEntry.isIntersecting &&
-          currentVisibleCount < filteredPosts.length
-        ) {
-          setVisibleCount((current) => {
-            const countForActiveTab =
-              current.tab === activeTab
-                ? current.count
-                : POSTS_PER_LOAD;
-
-            return {
-              tab: activeTab,
-              count: Math.min(
-                countForActiveTab + POSTS_PER_LOAD,
-                filteredPosts.length
-              ),
-            };
-          });
+        if (firstEntry.isIntersecting && !loadingMore) {
+          loadMoreCommunityPosts();
         }
       },
       {
@@ -139,11 +142,7 @@ function OffersFeed() {
     return () => {
       observer.disconnect();
     };
-  }, [
-    activeTab,
-    currentVisibleCount,
-    filteredPosts.length,
-  ]);
+  }, [hasMore, loadingMore, loadMoreCommunityPosts]);
 
   // Identifica a publicação predominante na área de rolagem
   useEffect(() => {
@@ -151,9 +150,7 @@ function OffersFeed() {
 
     if (!viewport) return;
 
-    const elements = viewport.querySelectorAll(
-      "[data-feed-id]"
-    );
+    const elements = viewport.querySelectorAll("[data-feed-id]");
 
     if (elements.length === 0) {
       setActivePostId(null);
@@ -175,9 +172,7 @@ function OffersFeed() {
           )[0];
 
         if (mostVisible) {
-          setActivePostId(
-            Number(mostVisible.target.dataset.feedId)
-          );
+          setActivePostId(mostVisible.target.dataset.feedId);
         }
       },
       {
@@ -186,14 +181,20 @@ function OffersFeed() {
       }
     );
 
-    elements.forEach((element) =>
-      observer.observe(element)
-    );
+    elements.forEach((element) => observer.observe(element));
 
     return () => {
       observer.disconnect();
     };
   }, [visiblePosts, activeTab]);
+
+  if (loading) {
+    return (
+      <main className="offers-feed-page">
+        <p>Carregando feed de ofertas...</p>
+      </main>
+    );
+  }
 
   return (
     <main className="offers-feed-page">
@@ -226,9 +227,7 @@ function OffersFeed() {
       >
         <button
           type="button"
-          className={
-            activeTab === "for-you" ? "active" : ""
-          }
+          className={activeTab === "for-you" ? "active" : ""}
           onClick={() => {
             setActiveTab("for-you");
             setActivePostId(null);
@@ -240,9 +239,7 @@ function OffersFeed() {
 
         <button
           type="button"
-          className={
-            activeTab === "following" ? "active" : ""
-          }
+          className={activeTab === "following" ? "active" : ""}
           onClick={() => {
             setActiveTab("following");
             setActivePostId(null);
@@ -258,21 +255,25 @@ function OffersFeed() {
           <Users size={48} />
 
           <h2>
-            Você ainda não segue nenhuma
-            loja com publicações.
+            {activeTab === "following"
+              ? "Você ainda não segue nenhuma loja com publicações."
+              : "Nenhuma oferta publicada no feed ainda."}
           </h2>
 
           <p>
-            Volte para "Para você" e siga
-            as lojas que mais interessam.
+            {activeTab === "following"
+              ? 'Volte para "Para você" e siga as lojas que mais interessam.'
+              : "Volte em breve para conferir as novidades."}
           </p>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab("for-you")}
-          >
-            Explorar ofertas
-          </button>
+          {activeTab === "following" && (
+            <button
+              type="button"
+              onClick={() => setActiveTab("for-you")}
+            >
+              Explorar ofertas
+            </button>
+          )}
         </section>
       ) : (
         <section
@@ -285,7 +286,7 @@ function OffersFeed() {
               key={post.id}
               post={post}
               product={post.product}
-              isActive={activePostId === post.id}
+              isActive={String(activePostId) === String(post.id)}
             />
           ))}
 
@@ -293,7 +294,7 @@ function OffersFeed() {
             ref={loaderRef}
             className="feed-loader"
           >
-            {currentVisibleCount < filteredPosts.length
+            {hasMore
               ? "Carregando mais ofertas..."
               : "Você chegou ao fim das ofertas disponíveis."}
           </div>
@@ -303,7 +304,12 @@ function OffersFeed() {
       <div className="feed-step-controls" aria-label="Navegar pelas ofertas">
         <button
           type="button"
-          onClick={() => viewportRef.current?.scrollBy({ top: -viewportRef.current.clientHeight, behavior: "smooth" })}
+          onClick={() =>
+            viewportRef.current?.scrollBy({
+              top: -viewportRef.current.clientHeight,
+              behavior: "smooth",
+            })
+          }
           aria-label="Oferta anterior"
           title="Oferta anterior"
         >
@@ -311,14 +317,18 @@ function OffersFeed() {
         </button>
         <button
           type="button"
-          onClick={() => viewportRef.current?.scrollBy({ top: viewportRef.current.clientHeight, behavior: "smooth" })}
+          onClick={() =>
+            viewportRef.current?.scrollBy({
+              top: viewportRef.current.clientHeight,
+              behavior: "smooth",
+            })
+          }
           aria-label="Próxima oferta"
           title="Próxima oferta"
         >
           <ChevronDown size={22} />
         </button>
       </div>
-
     </main>
   );
 }

@@ -1,4 +1,3 @@
-
 import {
   ExternalLink,
   Heart,
@@ -20,8 +19,7 @@ import ProductSpecifications from "../components/product/ProductSpecifications";
 import SimilarProducts from "../components/product/SimilarProducts";
 import AdSlot from "../components/ads/AdSlots.jsx";
 
-import { products } from "../data/products";
-import { reviews } from "../data/reviews";
+import { useCatalog } from "../context/CatalogContext";
 
 import { formatCurrency } from "../utils/formatCurrency";
 
@@ -32,6 +30,12 @@ function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const {
+    products,
+    getProductById,
+    loading,
+  } = useCatalog();
+
   const { addProduct } = useComparator();
 
   const {
@@ -39,9 +43,15 @@ function ProductDetails() {
     isInWishlist,
   } = useWishlist();
 
-  const product = products.find(
-    (item) => item.id === Number(id)
-  );
+  if (loading) {
+    return (
+      <main className="product-details-page">
+        <p>Carregando produto...</p>
+      </main>
+    );
+  }
+
+  const product = getProductById(id);
 
   if (!product) {
     return (
@@ -60,10 +70,6 @@ function ProductDetails() {
   }
 
   const savings = product.oldPrice - product.price;
-
-  const productReviews = reviews.filter(
-    (review) => review.productId === product.id
-  );
 
   const similarProducts = products
     .filter(
@@ -235,10 +241,10 @@ function ProductDetails() {
       {/* Espaço publicitário da página de produto */}
       <AdSlot placement="product" />
 
-      <ProductReviews reviews={productReviews} />
+      <ProductReviews productId={product.id} />
 
       <SimilarProducts products={similarProducts} />
-
+      
       <ProductStoreSummary product={product} />
       
     </main>

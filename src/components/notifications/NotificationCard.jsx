@@ -9,7 +9,7 @@ import {
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { products } from "../../data/products";
+import { useCatalog } from "../../context/CatalogContext";
 
 import { useNotifications } from
   "../../context/NotificationContext";
@@ -21,6 +21,8 @@ function NotificationCard({ notification }) {
     markAsRead,
     removeNotification,
   } = useNotifications();
+
+  const { products } = useCatalog();
 
   const [error, setError] = useState("");
 

@@ -11,10 +11,10 @@ console.log(
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl =
-  import.meta.env.VITE_SUPABASE_URL  || "https://zrvoavkweqamytulvsdq.supabase.co";
+  import.meta.env.VITE_SUPABASE_URL;
 
 const supabaseKey =
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_zKiSVgWslEC37iHSVA1fGQ_Mki5UVai" ;
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export const supabase = createClient(
   supabaseUrl,

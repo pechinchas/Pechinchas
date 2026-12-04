@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Scale, Trash2, ShoppingBag } from "lucide-react";
 
@@ -40,10 +39,8 @@ function Comparator() {
   const [chosenProductId, setChosenProductId] =
     useState(() => {
       const saved = localStorage.getItem(chosenStorageKey);
-
-      return saved !== null
-        ? Number(saved)
-        : null;
+      if (saved === null) return null;
+      return Number.isNaN(Number(saved)) ? saved : Number(saved);
     });
 
   useEffect(() => {

@@ -1,11 +1,10 @@
-
 import { useAuth } from "../context/useAuth";
 
 import { ComparatorProvider } from "../context/ComparatorContext";
 import { WishlistProvider } from "../context/WishlistContext";
 import { FeedProvider } from "../context/FeedContext";
 import { FinanceProvider } from "../context/FinanceContext";
-
+import { CatalogProvider } from "../context/CatalogContext";
 import { NotificationProvider } from "../context/NotificationContext";
 
 import NotificationEngine from "./notifications/NotificationEngine";
@@ -38,5 +37,9 @@ export default function RootProviders() {
 
   const accountKey = user?.id ?? "guest";
 
-  return <AccountProviders key={accountKey} />;
+  return (
+    <CatalogProvider>
+      <AccountProviders key={accountKey} />
+    </CatalogProvider>
+  );
 }

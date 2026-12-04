@@ -1,4 +1,3 @@
-
 import { Route, Routes, Navigate } from "react-router-dom";
 
 import OffersFeed from "./pages/OffersFeed";
@@ -16,6 +15,13 @@ import RequireAuth from "./components/auth/RequireAuth";
 import FinanceDashboard from "./pages/FinanceDashboard";
 import Notifications from "./pages/Notifications";
 import ScrollToTop from "./components/layout/ScrollToTop";
+import Stores from "./pages/Stores";
+import StoreDetails from "./pages/StoreDetails";
+import ShopApplication from "./pages/ShopApplication";
+import MerchantDashboard from "./pages/MerchantDashboard";
+import ShopProductForm from "./pages/ShopProductForm";
+import ShopCatalogImport from "./pages/ShopCatalogImport";
+import AdCampaignForm from "./pages/AdCampaignForm";
 
 function App() {
   return (
@@ -98,6 +104,61 @@ function App() {
             path="/ofertas"
             element={<Navigate to="/feed" replace />}
           />
+
+          <Route
+            path="/lojas"
+            element={<Stores />}
+          />
+
+          <Route
+            path="/lojas/:slug"
+            element={<StoreDetails />}
+          />
+
+          <Route
+            path="/painel-lojista"
+            element={
+              <RequireAuth>
+                <MerchantDashboard />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path="/painel-lojista/loja/nova"
+            element={
+              <RequireAuth>
+                <ShopApplication />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path="/painel-lojista/loja/:shopId/produtos/novo"
+            element={
+              <RequireAuth>
+                <ShopProductForm />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path="/painel-lojista/loja/:shopId/importar"
+            element={
+              <RequireAuth>
+                <ShopCatalogImport />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path="/painel-lojista/loja/:shopId/anuncios/novo"
+            element={
+              <RequireAuth>
+                <AdCampaignForm />
+              </RequireAuth>
+            }
+          />
         </Route>
       </Routes>
     </>
@@ -105,4 +166,3 @@ function App() {
 }
 
 export default App;
-
