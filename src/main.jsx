@@ -23,6 +23,7 @@ import "./styles/auth.css";
 import "./styles/finance.css";
 import "./styles/notifications.css";
 import "./styles/integration.css";
+import "./styles/marketplace.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

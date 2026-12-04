@@ -175,3 +175,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .profile-section button, .search-filters button {
   transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
+
+body {
+  cursor: default;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}

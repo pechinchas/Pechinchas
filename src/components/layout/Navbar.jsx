@@ -139,6 +139,14 @@ function Navbar() {
             {category.name}
           </button>
         ))}
+
+        {/* Acesso às lojas brasileiras */}
+        <button
+          type="button"
+          onClick={() => navigate("/lojas")}
+        >
+          Lojas brasileiras
+        </button>
       </nav>
     </header>
   );

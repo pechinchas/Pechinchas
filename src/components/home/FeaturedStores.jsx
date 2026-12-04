@@ -1,12 +1,16 @@
+
 import { BadgeCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 import { stores } from "../../data/stores";
 
 function FeaturedStores() {
   return (
     <section className="home-section">
       <div className="section-heading">
-        <h2>Lojas em destaque</h2>
-        <p>Conheça lojas presentes no Pechincha$.</p>
+        <h2>Valorize quem empreende no Brasil.</h2>
+        <p>
+          Conheça lojas independentes, brechós e marcas brasileiras.
+        </p>
       </div>
 
       <div className="store-grid">
@@ -26,6 +30,12 @@ function FeaturedStores() {
             )}
           </article>
         ))}
+      </div>
+
+      <div className="section-heading">
+        <Link to="/lojas">
+          Encontre negócios brasileiros →
+        </Link>
       </div>
     </section>
   );

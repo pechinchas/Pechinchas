@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 
 import { useWishlist } from "../../context/useWishlist";
 
-import { products } from "../../data/products";
+import { useCatalog } from "../../context/CatalogContext";
 
 import { formatCurrency } from
   "../../utils/formatCurrency";
 
 function WatchedProducts() {
   const { wishlistItems } = useWishlist();
+  const { getProductById } = useCatalog();
 
   const watchedItems = wishlistItems
     .filter(
@@ -16,10 +17,7 @@ function WatchedProducts() {
         Number(item.targetPrice) > 0
     )
     .map((item) => {
-      const currentProduct = products.find(
-        (product) =>
-          product.id === item.product.id
-      );
+      const currentProduct = getProductById(item.product.id);
 
       return {
         ...item,

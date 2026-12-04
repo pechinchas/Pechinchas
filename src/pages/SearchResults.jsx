@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
@@ -6,7 +5,7 @@ import NoResults from "../components/search/NoResults";
 import SearchFilters from "../components/search/SearchFilters";
 import SearchFiltersLayout from "../components/search/SearchFiltersLayout";
 import ProductCard from "../components/ui/ProductCard";
-import { products } from "../data/products";
+import { useCatalog } from "../context/CatalogContext";
 
 const initialFilters = {
   category: "",
@@ -31,6 +30,7 @@ function SearchResults() {
 
   const [filters, setFilters] = useState(initialFilters);
   const [sortBy, setSortBy] = useState("relevance");
+  const { products, loading } = useCatalog();
 
   const categories = [
     ...new Set(products.map((product) => product.category)),
@@ -105,10 +105,18 @@ function SearchResults() {
 
       return 0;
     });
-  }, [searchTerm, filters, sortBy]);
+  }, [products, searchTerm, filters, sortBy]);
 
   function clearFilters() {
     setFilters(initialFilters);
+  }
+
+  if (loading) {
+    return (
+      <main className="search-page">
+        <p>Carregando produtos...</p>
+      </main>
+    );
   }
 
   return (

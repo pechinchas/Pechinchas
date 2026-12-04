@@ -1,10 +1,10 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import PreferencePicker from "../components/auth/PreferencePicker";
 import { useAuth } from "../context/useAuth";
 import { preferenceCategories } from "../data/preferenceCategories";
+import { supabase } from "../services/supabase";
 
 function Profile() {
   const { profile, profileLoading, profileError } = useAuth();
@@ -65,6 +65,31 @@ function ProfileForm({ profile }) {
         topics,
         onboarding_complete: true,
       });
+
+      const {
+        data: { user: authUser },
+      } = await supabase.auth.getUser();
+
+      if (authUser) {
+        const { error: publicProfileError } = await supabase
+          .from("marketplace_public_profiles")
+          .upsert(
+            {
+              user_id: authUser.id,
+              display_name: name.trim(),
+            },
+            {
+              onConflict: "user_id",
+            }
+          );
+
+        if (publicProfileError) {
+          console.error(
+            "Erro ao atualizar o nome público:",
+            publicProfileError
+          );
+        }
+      }
 
       setEditingPreferences(false);
       setMessage("Perfil atualizado com sucesso!");

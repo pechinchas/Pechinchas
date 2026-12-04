@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { products } from "../../data/products";
+import { useCatalog } from "../../context/CatalogContext";
 
 import { useAuth } from "../../context/useAuth";
 import { useWishlist } from "../../context/useWishlist";
@@ -21,6 +21,11 @@ function NotificationEngine() {
   const { user, profile } = useAuth();
 
   const { wishlistItems } = useWishlist();
+  const {
+    products,
+    getProductById,
+    loading: catalogLoading,
+  } = useCatalog();
 
   const {
     plans,
@@ -60,7 +65,8 @@ function NotificationEngine() {
     if (
       !user ||
       notificationsLoading ||
-      financeLoading
+      financeLoading ||
+      catalogLoading
     ) {
       return;
     }
@@ -82,10 +88,7 @@ function NotificationEngine() {
             continue;
           }
 
-          const product = products.find(
-            (candidate) =>
-              candidate.id === item.product.id
-          );
+          const product = getProductById(item.product.id);
 
           if (!product) continue;
 
@@ -229,9 +232,13 @@ function NotificationEngine() {
       cancelled = true;
     };
   }, [
+    user,
     user?.id,
     profile,
     wishlistItems,
+    products,
+    getProductById,
+    catalogLoading,
     plans,
     purchases,
     financeLoading,

@@ -1,7 +1,7 @@
 import { Plus, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { products } from "../../data/products";
+import { useCatalog } from "../../context/CatalogContext";
 import { useComparator } from "../../context/ComparatorContext";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { useNavigate } from "react-router-dom";
@@ -15,6 +15,8 @@ function ProductSelector() {
     selectedProducts,
     addProduct,
   } = useComparator();
+
+  const { products } = useCatalog();
 
   const availableProducts = useMemo(() => {
     const normalizedSearch = search
@@ -41,7 +43,7 @@ function ProductSelector() {
         .toLowerCase()
         .includes(normalizedSearch);
     });
-  }, [search, selectedProducts]);
+  }, [products, search, selectedProducts]);
 
   function handleAdd(product) {
     const result = addProduct(product);
