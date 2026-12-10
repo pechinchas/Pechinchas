@@ -1,6 +1,7 @@
 .home-page {
   width: min(1400px, 92%);
   margin: 0 auto;
+  padding-top: 10px;
 }
 
 .hero-banner {

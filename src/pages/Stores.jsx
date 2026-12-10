@@ -61,6 +61,7 @@ function Stores() {
       </header>
 
       <input
+        className="pech-stores-search"
         type="search"
         placeholder="Buscar loja, cidade ou estado..."
         value={search}

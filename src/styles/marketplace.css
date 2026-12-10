@@ -1,6 +1,17 @@
 /* ==================================
    LOJAS
 ================================== */
+.pech-stores-search  {
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    min-width: 250px;
+    height: 44px;
+    padding-left: 14px;
+    display: flex;
+    border-color: var(--border-soft);
+    flex-direction: row;
+}
 
 .pech-stores-page,
 .pech-store-details,

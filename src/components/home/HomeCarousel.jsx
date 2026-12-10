@@ -104,12 +104,12 @@ function HomeCarousel() {
         className="home-carousel-slide"
         key={activeSlide.id}
       >
-        <img
+{/*         <img 
           className="home-carousel-background"
           src={activeSlide.image}
           alt=""
-        />
-
+        /> COMENTEI ISSO POR AINDA NÃO TER AS IMAGENS, MAS DEIXEI O CÓDIGO AQUI PARA QUANDO TIVER
+ */}
         <div className="home-carousel-content">
           <span>PECHINCHA$ PELO BRASIL</span>
 
