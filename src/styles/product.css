@@ -377,11 +377,271 @@
   .similar-products-grid {
     grid-template-columns: 1fr;
   }
+}
 
+/* =========================================================
+   AVALIAÇÕES DOS CONSUMIDORES (.pech-product-reviews)
+   ========================================================= */
+
+.pech-product-reviews {
+  margin: 60px 0;
+}
+
+.pech-product-reviews > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pech-product-reviews > header h2 {
+  margin: 0;
+}
+
+.pech-product-reviews > header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pech-product-reviews > header > div strong {
+  font-size: 1.25rem;
+}
+
+.pech-product-reviews > header > div span {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* Formulário de avaliação */
+.pech-product-reviews form {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.pech-product-reviews form h3 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.pech-product-reviews form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #222222;
+}
+
+.pech-product-reviews form select,
+.pech-product-reviews form input,
+.pech-product-reviews form textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #222222;
+  background: #ffffff;
+  transition: border-color 0.2s;
+}
+
+.pech-product-reviews form select {
+  max-width: 200px;
+  cursor: pointer;
+}
+
+.pech-product-reviews form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.pech-product-reviews form select:focus,
+.pech-product-reviews form input:focus,
+.pech-product-reviews form textarea:focus {
+  outline: none;
+  border-color: #222222;
+}
+
+.pech-product-reviews form p[role="status"] {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #222222;
+}
+
+.pech-product-reviews form button[type="submit"] {
+  align-self: flex-start;
+  min-height: 45px;
+  border: 0;
+  border-radius: 9px;
+  padding: 0 22px;
+  background: #222222;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.pech-product-reviews form button[type="submit"]:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.pech-product-reviews form button[type="submit"]:disabled {
+  background: #e5e5e5;
+  color: #888888;
+  cursor: not-allowed;
+}
+
+/* Lista de comentários */
+.pech-reviews-list {
+  display: grid;
+  gap: 16px;
+}
+
+.pech-reviews-list > p {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+/* Card individual de cada avaliação */
+.pech-reviews-list article {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 24px 28px !important;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pech-reviews-list article:hover {
+  border-color: #d4d4d8;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+}
+
+/* Cabeçalho do card */
+.pech-reviews-list article header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0 0 14px 0 !important;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Autor + Avatar dinâmico */
+.pech-review-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pech-review-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #222222;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pech-review-avatar-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.pech-review-author strong {
+  font-size: 0.95rem;
+  color: #222222;
+}
+
+/* Estrelas dentro de um selo sutil */
+.pech-review-stars {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #f59e0b;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* Título do comentário */
+.pech-reviews-list article h3 {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #111111;
+}
+
+/* Corpo do texto */
+.pech-reviews-list article p {
+  margin: 0;
+  max-width: 75ch;
+  color: #444444;
+  line-height: 1.65;
+  font-size: 0.94rem;
+}
+
+/* Data da publicação */
+.pech-reviews-list article small {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  margin-top: 6px;
+}
+
+/* Botão de excluir */
+.pech-reviews-list article button {
+  align-self: flex-start;
+  margin-top: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: #ffffff;
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.pech-reviews-list article button:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+/* =========================================================
+   RESUMO DA LOJA (.pech-store-summary)
+   ========================================================= */
 
 .pech-store-summary {
   margin: 35px 0;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-soft, var(--color-border));
   border-radius: 16px;
   padding: 22px;
   background: #ffffff;
@@ -400,7 +660,7 @@
 
 .pech-store-heading p {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--text-muted, var(--color-muted));
 }
 
 .pech-store-logo,
@@ -413,15 +673,15 @@
 
 .pech-store-logo {
   object-fit: contain;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border-soft, var(--color-border));
 }
 
 .pech-store-logo-placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-soft);
-  color: var(--text-muted);
+  background: var(--surface-soft, #f8f8f8);
+  color: var(--text-muted, var(--color-muted));
 }
 
 .pech-store-location {
@@ -429,7 +689,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 20px;
-  color: var(--text-muted);
+  color: var(--text-muted, var(--color-muted));
 }
 
 .pech-store-links {
@@ -443,15 +703,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--brand-blue);
+  color: var(--brand-blue, #222222);
   font-weight: 700;
 }
 
 .pech-store-summary small {
   display: block;
   margin-top: 18px;
-  color: var(--text-muted);
+  color: var(--text-muted, var(--color-muted));
   line-height: 1.5;
-}
-
 }

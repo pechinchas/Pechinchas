@@ -9,7 +9,7 @@ export default function FeedMedia({ post, product, isActive = false }) {
   const [muted, setMuted] = useState(true);
   const [mediaFailed, setMediaFailed] = useState(false);
   const [imageSrc, setImageSrc] = useState(
-    post.mediaType === "image" ? post.media : product.image
+    post.mediaType === "image" ? post.media : post.poster || product?.image
   );
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function FeedMedia({ post, product, isActive = false }) {
         <video
           ref={videoRef}
           src={post.media}
-          poster={post.poster || product.image}
+          poster={post.poster || product?.image || undefined}
           muted={muted}
           loop
           playsInline
@@ -79,14 +79,14 @@ export default function FeedMedia({ post, product, isActive = false }) {
   return (
     <div className="feed-media">
       <img
-        src={imageSrc || product.image}
-        alt={product.name}
-        onError={() => setImageSrc(product.image)}
+        src={imageSrc || product?.image}
+        alt={product?.name || "Mídia da oferta"}
+        onError={() => setImageSrc(product?.image || "")}
       />
       <button
         type="button"
         className="feed-media-product-link"
-        onClick={() => navigate(`/produto/${product.id}`)}
+        onClick={() => product?.id && navigate(`/produto/${product.id}`)}
       >
         <ShoppingBag size={16} /> Ver produto
       </button>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { UserPlus, UserCheck, Loader2 } from "lucide-react";
 
 import { supabase } from "../../services/supabase";
 
@@ -74,15 +75,27 @@ function FollowShopButton({ shopId, className = "" }) {
   return (
     <button
       type="button"
-      className={className}
+      className={`pech-follow-btn ${following ? "is-following" : ""} ${className}`.trim()}
       onClick={toggleFollow}
       disabled={loading}
+      aria-pressed={following}
     >
-      {loading
-        ? "Carregando..."
-        : following
-          ? "Seguindo"
-          : "Seguir loja"}
+      {loading ? (
+        <>
+          <Loader2 size={16} className="pech-follow-spinner" />
+          <span>Carregando...</span>
+        </>
+      ) : following ? (
+        <>
+          <UserCheck size={16} />
+          <span>Seguindo</span>
+        </>
+      ) : (
+        <>
+          <UserPlus size={16} />
+          <span>Seguir loja</span>
+        </>
+      )}
     </button>
   );
 }

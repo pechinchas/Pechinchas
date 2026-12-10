@@ -70,6 +70,7 @@ function ProductDetails() {
   }
 
   const savings = product.oldPrice - product.price;
+  const reviewCount = Number(product.reviews ?? 0);
 
   const similarProducts = products
     .filter(
@@ -137,7 +138,7 @@ function ProductDetails() {
             <strong>{product.rating}</strong>
 
             <span>
-              ({product.reviews.length.toLocaleString("pt-BR")} avaliações)
+              ({reviewCount.toLocaleString("pt-BR")} avaliações)
             </span>
           </div>
 

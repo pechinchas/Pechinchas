@@ -16,24 +16,27 @@ export default function FeedPost({ post, product, isActive = false }) {
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
   const { comments, isFollowing, toggleFollowStore, isLiked, toggleLike } = useFeed();
 
-  const saved = isInWishlist(product.id);
+  const saved = product ? isInWishlist(product.id) : false;
   const liked = isLiked(post.id);
   const following = isFollowing(post.store);
   const commentCount = comments[post.id]?.length || 0;
   const shopId = post.shop?.id || product?.shop?.id;
 
   function handleFavorite() {
+    if (!product) return;
     if (saved) removeFromWishlist(product.id);
     else addToWishlist(product, { source: "feed" });
   }
 
   function handleCompare() {
+    if (!product) return;
     const result = addProduct(product);
     if (result.success) navigate("/comparador");
     else window.alert(result.message);
   }
 
   async function handleShare() {
+    if (!product) return;
     const url = `${window.location.origin}/produto/${product.id}`;
     try {
       if (navigator.share) await navigator.share({ title: product.name, url });
@@ -45,6 +48,8 @@ export default function FeedPost({ post, product, isActive = false }) {
       if (error?.name !== "AbortError") window.alert("Não foi possível compartilhar este link.");
     }
   }
+
+  if (!product) return null;
 
   return (
     <article className={`feed-post ${isActive ? "is-active" : ""}`} data-feed-id={post.id}>
@@ -71,7 +76,7 @@ export default function FeedPost({ post, product, isActive = false }) {
       <div className="feed-side-actions" aria-label="Ações da publicação">
         <button type="button" className={liked ? "active liked" : ""} onClick={() => toggleLike(post.id)} aria-label="Curtir oferta">
           <Heart fill={liked ? "currentColor" : "none"} />
-          <span>{(post.likes + (liked ? 1 : 0)).toLocaleString("pt-BR")}</span>
+          <span>{(Number(post.likes || 0) + (liked ? 1 : 0)).toLocaleString("pt-BR")}</span>
         </button>
         <button type="button" onClick={() => setCommentsOpen(true)} aria-label="Comentários">
           <MessageCircle />
@@ -92,7 +97,7 @@ export default function FeedPost({ post, product, isActive = false }) {
       </div>
       <div className="feed-bottom-overlay">
         <div className="feed-engagement">
-          <span><Eye size={14} /> {post.views.toLocaleString("pt-BR")} visualizações</span>
+          <span><Eye size={14} /> {Number(post.views || 0).toLocaleString("pt-BR")} visualizações</span>
           {post.sponsored && <span className="sponsored-label">Patrocinado</span>}
         </div>
         <p className="feed-caption"><strong>{post.store}</strong> {post.caption}</p>

@@ -22,6 +22,7 @@ import MerchantDashboard from "./pages/MerchantDashboard";
 import ShopProductForm from "./pages/ShopProductForm";
 import ShopCatalogImport from "./pages/ShopCatalogImport";
 import AdCampaignForm from "./pages/AdCampaignForm";
+import ShopFeedPostForm from "./pages/ShopFeedPostForm";
 
 function App() {
   return (
@@ -138,6 +139,15 @@ function App() {
             element={
               <RequireAuth>
                 <ShopProductForm />
+              </RequireAuth>
+            }
+          />
+
+          <Route
+            path="/painel-lojista/loja/:shopId/feed/nova"
+            element={
+              <RequireAuth>
+                <ShopFeedPostForm />
               </RequireAuth>
             }
           />
