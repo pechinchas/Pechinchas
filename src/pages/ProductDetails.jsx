@@ -137,7 +137,7 @@ function ProductDetails() {
             <strong>{product.rating}</strong>
 
             <span>
-              ({product.reviews.toLocaleString("pt-BR")} avaliações)
+              ({product.reviews.length.toLocaleString("pt-BR")} avaliações)
             </span>
           </div>
 
