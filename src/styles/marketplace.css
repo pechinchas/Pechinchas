@@ -100,37 +100,168 @@
    PERFIL DA LOJA
 ================================== */
 
+.pech-store-header-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 24px;
+  background: #ffffff;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 4%);
+}
+
 .pech-store-cover {
   width: 100%;
-  height: 220px;
-  border-radius: 16px;
+  height: 210px;
+  border-radius: 14px;
   object-fit: cover;
+  margin-bottom: 22px;
 }
 
 .pech-store-profile {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  margin: 25px 0;
+  align-items: flex-start;
+  gap: 22px;
+  margin: 0;
 }
 
-.pech-store-profile img {
-  width: 100px;
-  height: 100px;
-  border-radius: 14px;
+.pech-store-avatar,
+.pech-store-profile > img {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  border-radius: 16px;
   object-fit: contain;
   border: 1px solid var(--border-soft);
   background: #ffffff;
-  padding: 7px;
+  padding: 8px;
 }
 
-.pech-store-details > header a,
-.pech-merchant-dashboard a {
+.pech-store-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.pech-store-meta h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.pech-store-description {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.pech-store-address {
   display: inline-flex;
-  padding: 10px 15px;
-  border-radius: 9px;
-  color: var(--brand-blue);
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.pech-store-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botão Seguir / Seguindo moderno no padrão Pechincha$ */
+.pech-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--brand-blue);
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-size: 0.86rem;
   font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.pech-follow-btn:hover:not(:disabled) {
+  background: var(--brand-blue-dark);
+  border-color: var(--brand-blue-dark);
+  transform: translateY(-1px);
+}
+
+.pech-follow-btn.is-following {
+  background: #eef4ff;
+  border-color: #bfd5ff;
+  color: var(--brand-blue);
+}
+
+.pech-follow-btn.is-following:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.pech-follow-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.pech-follow-spinner {
+  animation: pech-feed-spin 0.9s linear infinite;
+}
+
+/* Botões secundários (Site da loja e Instagram) */
+.pech-store-link-btn,
+.pech-store-details > header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: #f8fafc;
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.pech-store-link-btn:hover,
+.pech-store-details > header a:hover {
+  background: #ffffff;
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+.pech-store-products-section h2 {
+  margin: 0 0 18px;
+  font-size: 1.35rem;
+}
+
+@media (max-width: 700px) {
+  .pech-store-header-card {
+    padding: 16px;
+  }
+
+  .pech-store-profile {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pech-store-avatar,
+  .pech-store-profile > img {
+    width: 76px;
+    height: 76px;
+  }
 }
 
 /* ==================================
@@ -327,4 +458,694 @@
   .pech-products-grid article img {
     height: 145px;
   }
+}
+/* ==================================
+   PUBLICAÇÃO NO FEED DA LOJA
+================================== */
+.pech-merchant-shops {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.pech-merchant-shops > article {
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.pech-merchant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 22px;
+}
+
+.pech-merchant-actions a,
+.pech-feed-no-products a {
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 11px 15px;
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.pech-merchant-actions a:hover,
+.pech-feed-no-products a:hover {
+  background: var(--brand-blue-dark);
+  color: #ffffff;
+}
+
+.pech-merchant-feedback {
+  margin: 18px 0;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-weight: 700;
+}
+
+.pech-merchant-feedback.success {
+  background: var(--brand-green-light);
+  color: var(--brand-green);
+}
+
+.pech-merchant-feedback.error {
+  background: var(--brand-red-light);
+  color: var(--brand-red);
+}
+
+.pech-feed-post-form-page {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: 30px 20px 50px;
+}
+
+.pech-feed-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: var(--brand-blue);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.pech-feed-form-header {
+  margin-bottom: 24px;
+}
+
+.pech-feed-form-header > span {
+  color: var(--brand-blue);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.pech-feed-form-header h1 {
+  margin: 6px 0;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.pech-feed-form-header p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.pech-feed-post-form,
+.pech-feed-no-products {
+  display: grid;
+  gap: 18px;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 22px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px #18334d0b;
+}
+
+.pech-feed-field {
+  display: grid;
+  gap: 8px;
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.pech-feed-field input,
+.pech-feed-field select,
+.pech-feed-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 12px 13px;
+  background: #ffffff;
+  color: var(--text-main);
+  outline: none;
+}
+
+.pech-feed-field input:focus,
+.pech-feed-field select:focus,
+.pech-feed-field textarea:focus {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px #1356b81a;
+}
+
+.pech-feed-field textarea {
+  resize: vertical;
+}
+
+.pech-feed-field > small {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.pech-feed-selected-product {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px;
+  background: var(--surface-soft);
+}
+
+.pech-feed-selected-product img {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  border-radius: 9px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.pech-feed-selected-product div {
+  display: grid;
+  gap: 4px;
+}
+
+.pech-feed-selected-product span {
+  color: var(--brand-green);
+  font-weight: 900;
+}
+
+.pech-feed-field-label {
+  font-weight: 800;
+}
+
+.pech-feed-upload {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  border: 2px dashed #b8c9dd;
+  border-radius: 14px;
+  padding: 24px 16px;
+  background: #f8fbff;
+  color: var(--text-main);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.pech-feed-upload:hover {
+  border-color: var(--brand-blue);
+  background: #f1f6ff;
+}
+
+.pech-feed-upload-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f0ff;
+  color: var(--brand-blue);
+}
+
+.pech-feed-upload small {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pech-feed-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.pech-feed-media-preview {
+  display: grid;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.pech-feed-media-preview img,
+.pech-feed-media-preview video {
+  display: block;
+  width: min(100%, 420px);
+  max-height: 480px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #101c2d;
+  object-fit: contain;
+}
+
+.pech-feed-post-form > button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 18px;
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.pech-feed-post-form > button:hover:not(:disabled) {
+  background: var(--brand-blue-dark);
+}
+
+.pech-feed-post-form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pech-feed-submit-spinner {
+  animation: pech-feed-spin 0.9s linear infinite;
+}
+
+@keyframes pech-feed-spin {
+  to { transform: rotate(360deg); }
+}
+
+.pech-feed-form-message.error {
+  margin: 0;
+  border-radius: 9px;
+  padding: 11px 13px;
+  background: var(--brand-red-light);
+  color: var(--brand-red);
+  font-weight: 700;
+}
+
+.pech-feed-no-products h2,
+.pech-feed-no-products p {
+  margin: 0;
+}
+
+.pech-feed-no-products p {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.pech-feed-no-products a {
+  justify-self: start;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .pech-feed-post-form-page {
+    padding: 20px 12px 35px;
+  }
+
+  .pech-feed-post-form,
+  .pech-feed-no-products {
+    padding: 16px;
+  }
+
+  .pech-merchant-shops > article {
+    padding: 14px;
+  }
+
+  .pech-merchant-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pech-merchant-actions a {
+    padding: 10px;
+    text-align: center;
+  }
+}
+
+/* ==================================
+   PAINEL DO LOJISTA - PRODUTOS E OFERTAS
+================================== */
+
+.pech-merchant-top-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pech-merchant-top-header h1 {
+  margin: 0 0 4px;
+}
+
+.pech-merchant-top-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.pech-merchant-new-shop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--brand-blue);
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.pech-merchant-new-shop-btn:hover {
+  background: var(--brand-blue-dark);
+  color: #ffffff;
+}
+
+.pech-merchant-shop-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.pech-merchant-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pech-merchant-title-row h2 {
+  margin: 0;
+}
+
+.pech-merchant-public-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: #f8fafc;
+  color: var(--brand-blue);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pech-merchant-public-link:hover {
+  border-color: var(--brand-blue);
+  background: #eef4ff;
+}
+
+.pech-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  width: fit-content;
+}
+
+.pech-status-pill.is-approved {
+  background: var(--brand-green-light, #dcfce7);
+  color: var(--brand-green, #15803d);
+}
+
+.pech-status-pill.is-pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pech-status-pill.is-rejected {
+  background: var(--brand-red-light, #fee2e2);
+  color: var(--brand-red, #dc2626);
+}
+
+.pech-merchant-inventory {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.pech-merchant-inventory h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+}
+
+.pech-merchant-empty-text {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.pech-merchant-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.pech-merchant-item-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.pech-merchant-item-card > img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  background: #f8fafc;
+  padding: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.pech-merchant-item-body {
+  flex: 1;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pech-merchant-item-body strong {
+  font-size: 0.94rem;
+  line-height: 1.3;
+  color: var(--text-main);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pech-merchant-item-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--brand-green, #16a34a);
+}
+
+.pech-merchant-item-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pech-merchant-item-footer a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #eef4ff;
+  color: var(--brand-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pech-merchant-item-footer a:hover {
+  background: #dce8ff;
+}
+
+.pech-merchant-dashboard .pech-merchant-delete-btn {
+  min-height: 34px;
+  width: 34px;
+  padding: 0;
+  margin-left: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pech-merchant-dashboard .pech-merchant-delete-btn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .pech-merchant-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pech-merchant-item-card > img {
+    height: 120px;
+  }
+}
+
+/* ==================================
+   BOTÃO LIXEIRA E MODAL DE CONFIRMAÇÃO
+================================== */
+
+.pech-merchant-dashboard .pech-merchant-delete-btn {
+  min-height: 36px;
+  width: 36px;
+  padding: 0;
+  margin-left: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+  background: #ffffff;
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pech-merchant-dashboard .pech-merchant-delete-btn svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.pech-merchant-dashboard .pech-merchant-delete-btn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* Backdrop e Modal estilizado */
+.pech-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgb(15 23 42 / 55%);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: pech-fade-in 0.16s ease;
+}
+
+.pech-modal-card {
+  position: relative;
+  width: min(420px, 100%);
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 26px 24px 22px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgb(15 23 42 / 22%);
+  border: 1px solid var(--border-soft);
+}
+
+.pech-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 32px !important;
+  width: 32px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pech-modal-close:hover {
+  background: #e2e8f0 !important;
+}
+
+.pech-modal-icon-danger {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+  display: grid;
+  place-items: center;
+}
+
+.pech-modal-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  color: var(--text-main);
+}
+
+.pech-modal-card p {
+  margin: 0 0 22px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.pech-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pech-modal-cancel-btn {
+  min-height: 42px !important;
+  border: 1px solid var(--border-soft) !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: var(--text-main) !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+.pech-modal-cancel-btn:hover:not(:disabled) {
+  background: #f8fafc !important;
+}
+
+.pech-modal-confirm-danger-btn {
+  min-height: 42px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.pech-modal-confirm-danger-btn:hover:not(:disabled) {
+  background: #b91c1c !important;
+}
+
+@keyframes pech-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

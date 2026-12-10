@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { useCatalog } from "../../context/CatalogContext";
 import { supabase } from "../../services/supabase";
 
 function ProductReviews({ productId }) {
+  const { updateProductReviews } = useCatalog();
+
   const [reviews, setReviews] = useState([]);
   const [currentUserId, setCurrentUserId] = useState(null);
 
@@ -65,18 +68,46 @@ function ProductReviews({ productId }) {
       ])
     );
 
-    setReviews(
-      (data || []).map((review) => ({
-        ...review,
-        author:
-          profileMap.get(review.user_id) || {
-            display_name: "Usuário",
-          },
-      }))
-    );
+    const currentUserFallbackName =
+      user?.user_metadata?.full_name ||
+      user?.user_metadata?.name ||
+      user?.email?.split("@")[0] ||
+      "Usuário";
 
+    const currentUserAvatar =
+      user?.user_metadata?.avatar_url ||
+      user?.user_metadata?.picture ||
+      null;
+
+    const formattedReviews = (data || []).map((review) => {
+      const profile = profileMap.get(review.user_id);
+      const isCurrentUser = user?.id === review.user_id;
+
+      const resolvedName =
+        profile?.display_name &&
+        profile.display_name !== "Usuário"
+          ? profile.display_name
+          : isCurrentUser
+            ? currentUserFallbackName
+            : profile?.display_name || "Usuário";
+
+      const resolvedAvatar =
+        profile?.avatar_path ||
+        (isCurrentUser ? currentUserAvatar : null);
+
+      return {
+        ...review,
+        author: {
+          display_name: resolvedName,
+          avatar_path: resolvedAvatar,
+        },
+      };
+    });
+
+    setReviews(formattedReviews);
+    updateProductReviews(productId, formattedReviews);
     setLoading(false);
-  }, [productId]);
+  }, [productId, updateProductReviews]);
 
   useEffect(() => {
     let active = true;
@@ -91,7 +122,6 @@ function ProductReviews({ productId }) {
       active = false;
     };
   }, [loadReviews]);
-
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -114,24 +144,28 @@ function ProductReviews({ productId }) {
       const displayName =
         user.user_metadata?.full_name ||
         user.user_metadata?.name ||
+        user.email?.split("@")[0] ||
         "Usuário";
 
-      const { data: existingProfile } = await supabase
-        .from("marketplace_public_profiles")
-        .select("user_id")
-        .eq("user_id", user.id)
-        .maybeSingle();
+      const avatarUrl =
+        user.user_metadata?.avatar_url ||
+        user.user_metadata?.picture ||
+        null;
 
-      if (!existingProfile) {
-        const { error: profileError } = await supabase
-          .from("marketplace_public_profiles")
-          .insert({
+      const { error: profileError } = await supabase
+        .from("marketplace_public_profiles")
+        .upsert(
+          {
             user_id: user.id,
             display_name: displayName,
-          });
+            ...(avatarUrl ? { avatar_path: avatarUrl } : {}),
+          },
+          {
+            onConflict: "user_id",
+          }
+        );
 
-        if (profileError) throw profileError;
-      }
+      if (profileError) throw profileError;
 
       const { error } = await supabase
         .from("marketplace_product_reviews")
@@ -160,7 +194,7 @@ function ProductReviews({ productId }) {
     } catch (error) {
       setMessage(
         error.message ||
-        "Não foi possível enviar sua avaliação."
+          "Não foi possível enviar sua avaliação."
       );
     } finally {
       setSending(false);
@@ -168,8 +202,9 @@ function ProductReviews({ productId }) {
   }
 
   async function deleteReview(reviewId) {
-    const { data: { user } } =
-      await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
     if (!user) return;
 
@@ -216,7 +251,6 @@ function ProductReviews({ productId }) {
 
         <label>
           Sua nota
-
           <select
             value={rating}
             onChange={(event) =>
@@ -282,41 +316,65 @@ function ProductReviews({ productId }) {
             Seja o primeiro a compartilhar sua experiência!
           </p>
         ) : (
-          reviews.map((review) => (
-            <article key={review.id}>
-              <header>
-                <strong>
-                  {review.author.display_name}
-                </strong>
+          reviews.map((review) => {
+            const authorName =
+              review.author?.display_name || "Usuário";
+            const initial = authorName
+              .trim()
+              .charAt(0)
+              .toUpperCase();
+            const avatarUrl = review.author?.avatar_path;
 
-                <span>
-                  {"★".repeat(review.rating)}
-                  {"☆".repeat(5 - review.rating)}
-                </span>
-              </header>
+            return (
+              <article key={review.id}>
+                <header>
+                  <div className="pech-review-author">
+                    {avatarUrl ? (
+                      <img
+                        src={avatarUrl}
+                        alt={authorName}
+                        className="pech-review-avatar-img"
+                      />
+                    ) : (
+                      <span
+                        className="pech-review-avatar"
+                        aria-hidden="true"
+                      >
+                        {initial}
+                      </span>
+                    )}
+                    <strong>{authorName}</strong>
+                  </div>
 
-              {review.title && (
-                <h3>{review.title}</h3>
-              )}
+                  <span className="pech-review-stars">
+                    {"★".repeat(review.rating)}
+                    {"☆".repeat(5 - review.rating)}
+                  </span>
+                </header>
 
-              <p>{review.body}</p>
+                {review.title && (
+                  <h3>{review.title}</h3>
+                )}
 
-              <small>
-                {new Date(
-                  review.created_at
-                ).toLocaleDateString("pt-BR")}
-              </small>
+                <p>{review.body}</p>
 
-              {currentUserId === review.user_id && (
-                <button
-                  type="button"
-                  onClick={() => deleteReview(review.id)}
-                >
-                  Excluir minha avaliação
-                </button>
-              )}
-            </article>
-          ))
+                <small>
+                  {new Date(
+                    review.created_at
+                  ).toLocaleDateString("pt-BR")}
+                </small>
+
+                {currentUserId === review.user_id && (
+                  <button
+                    type="button"
+                    onClick={() => deleteReview(review.id)}
+                  >
+                    Excluir minha avaliação
+                  </button>
+                )}
+              </article>
+            );
+          })
         )}
       </div>
     </section>

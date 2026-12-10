@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
+import { MapPin, ExternalLink, AtSign } from "lucide-react";
 
 import FollowShopButton from "../components/store/FollowShopButton";
+import ProductCard from "../components/ui/ProductCard";
 import { supabase } from "../services/supabase";
 import { getMediaUrl } from "../services/mediaService";
 import { normalizeProduct } from "../utils/normalizeProduct";
@@ -59,12 +61,16 @@ function StoreDetails() {
   }, [slug]);
 
   if (loading) {
-    return <p>Carregando loja...</p>;
+    return (
+      <main className="pech-store-details">
+        <p>Carregando loja...</p>
+      </main>
+    );
   }
 
   if (!shop) {
     return (
-      <main>
+      <main className="pech-store-details">
         <h1>Loja não encontrada</h1>
         <Link to="/lojas">Voltar para lojas</Link>
       </main>
@@ -85,7 +91,7 @@ function StoreDetails() {
 
   return (
     <main className="pech-store-details">
-      <header>
+      <header className="pech-store-header-card">
         {shop.cover_path && (
           <img
             className="pech-store-cover"
@@ -97,44 +103,56 @@ function StoreDetails() {
         <div className="pech-store-profile">
           {shop.logo_path && (
             <img
+              className="pech-store-avatar"
               src={getMediaUrl(shop.logo_path)}
               alt={`Logo de ${shop.name}`}
             />
           )}
 
-          <div>
+          <div className="pech-store-meta">
             <h1>{shop.name}</h1>
 
-            <p>{shop.description}</p>
+            {shop.description && (
+              <p className="pech-store-description">{shop.description}</p>
+            )}
 
-            <p>{address}</p>
+            <p className="pech-store-address">
+              <MapPin size={15} />
+              <span>{address}</span>
+            </p>
 
-            <FollowShopButton shopId={shop.id} />
+            <div className="pech-store-actions-bar">
+              <FollowShopButton shopId={shop.id} />
+
+              {shop.website_url && (
+                <a
+                  href={shop.website_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pech-store-link-btn"
+                >
+                  <ExternalLink size={15} />
+                  <span>Visitar site da loja</span>
+                </a>
+              )}
+
+              {shop.instagram_url && (
+                <a
+                  href={shop.instagram_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pech-store-link-btn"
+                >
+                  <AtSign size={15} />
+                  <span>Instagram</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
-
-        {shop.website_url && (
-          <a
-            href={shop.website_url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visitar site da loja
-          </a>
-        )}
-
-        {shop.instagram_url && (
-          <a
-            href={shop.instagram_url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Instagram
-          </a>
-        )}
       </header>
 
-      <section>
+      <section className="pech-store-products-section">
         <h2>Produtos da loja</h2>
 
         {products.length === 0 ? (
@@ -142,22 +160,9 @@ function StoreDetails() {
             Esta loja ainda não possui produtos publicados.
           </p>
         ) : (
-          <div className="pech-products-grid">
+          <div className="pech-product-grid">
             {products.map((product) => (
-              <article key={product.id}>
-                <Link to={`/produto/${product.id}`}>
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                  />
-
-                  <h3>{product.name}</h3>
-                </Link>
-
-                <strong>
-                  R$ {product.price.toFixed(2)}
-                </strong>
-              </article>
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         )}

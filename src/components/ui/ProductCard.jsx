@@ -3,20 +3,14 @@ import { useNavigate } from "react-router-dom";
 import { formatCurrency } from "../../utils/formatCurrency";
 import { useComparator } from "../../context/ComparatorContext";
 import { useWishlist } from "../../context/useWishlist";
+import "../../styles/productCard.css";
 
 function ProductCard({ product }) {
   const navigate = useNavigate();
-
-  const {
-    addToWishlist,
-    removeFromWishlist,
-    isInWishlist,
-  } = useWishlist();
+  const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
 
   const saved = isInWishlist(product.id);
-
   const savings = product.oldPrice - product.price;
-
   const { addProduct } = useComparator();
 
   function handleFavorite(event) {
@@ -34,9 +28,7 @@ function ProductCard({ product }) {
 
   function handleAddToComparator(event) {
     event.stopPropagation();
-
     const result = addProduct(product);
-
     window.alert(result.message);
   }
 
@@ -45,75 +37,70 @@ function ProductCard({ product }) {
   }
 
   return (
-    <article className="product-card">
+    <article
+      className="product-card"
+      onClick={openProduct}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProduct();
+        }
+      }}
+    >
       <div className="product-image-area">
-        <span className="discount-badge">
-          -{product.discount}%
-        </span>
-
-        <button
-  type="button"
-  className={`favorite-button ${
-    saved ? "saved" : ""
-  }`}
-  onClick={handleFavorite}
-  aria-label={
-    saved
-      ? `Remover ${product.name} da Lista de Desejos`
-      : `Salvar ${product.name} na Lista de Desejos`
-  }
->
-  <Heart
-    size={20}
-    fill={saved ? "currentColor" : "none"}
-  />
-</button>
+        <span className="discount-badge">-{product.discount}%</span>
 
         <button
           type="button"
-          className="product-image-button"
-          onClick={openProduct}
-          aria-label={`Ver detalhes de ${product.name}`}
+          className={`favorite-button ${saved ? "saved" : ""}`}
+          onClick={handleFavorite}
+          aria-label={
+            saved
+              ? `Remover ${product.name} da Lista de Desejos`
+              : `Salvar ${product.name} na Lista de Desejos`
+          }
         >
-          <img
-            src={product.image}
-            alt={product.name}
-            className="product-image"
-          />
+          <Heart size={17} fill={saved ? "currentColor" : "none"} />
         </button>
+
+        <img
+          src={product.image}
+          alt={product.name}
+          className="product-image"
+        />
       </div>
 
       <div className="product-info">
-        <span className="product-store">
-          {product.store}
-        </span>
+        <div className="product-header-meta">
+          <span className="product-store">{product.store}</span>
 
-        <h3>{product.name}</h3>
-
-        <div className="product-rating">
-          <Star size={16} fill="currentColor" />
-
-          <span>
-            {product.rating} ({product.reviews.toLocaleString("pt-BR")})
-          </span>
+          <div className="product-rating">
+            <Star size={13} fill="currentColor" />
+            <span>
+              {product.rating} ({product.reviews.toLocaleString("pt-BR")})
+            </span>
+          </div>
         </div>
 
-        <span className="old-price">
-          {formatCurrency(product.oldPrice)}
-        </span>
+        <h3 title={product.name}>{product.name}</h3>
 
-        <strong className="current-price">
-          {formatCurrency(product.price)}
-        </strong>
+        <div className="product-price-block">
+          <div className="old-price-row">
+            <span className="old-price">{formatCurrency(product.oldPrice)}</span>
+            <span className="product-savings">
+              Economize {formatCurrency(savings)}
+            </span>
+          </div>
 
-        <span className="product-savings">
-          Economize {formatCurrency(savings)}
-        </span>
+          <strong className="current-price">
+            {formatCurrency(product.price)}
+          </strong>
+        </div>
 
         {product.freeShipping && (
-          <span className="free-shipping">
-            ✓ Frete grátis
-          </span>
+          <span className="free-shipping">✓ Frete grátis</span>
         )}
 
         <button
@@ -121,16 +108,8 @@ function ProductCard({ product }) {
           className="compare-card-button"
           onClick={handleAddToComparator}
         >
-          <Scale size={17} />
-          Comparar
-        </button>
-
-        <button
-          type="button"
-          className="view-product-button"
-          onClick={openProduct}
-        >
-          Ver produto
+          <Scale size={16} />
+          <span>Comparar</span>
         </button>
       </div>
     </article>

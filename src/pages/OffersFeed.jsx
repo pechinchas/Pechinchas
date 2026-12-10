@@ -29,6 +29,7 @@ function OffersFeed() {
 
   const [communityPosts, setCommunityPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
 
@@ -48,8 +49,10 @@ function OffersFeed() {
 
         setCommunityPosts(posts);
         setHasMore(posts.length === PAGE_SIZE);
+        setLoadError("");
       } catch (error) {
         console.error("Erro ao carregar Feed:", error);
+        setLoadError("Não foi possível carregar as publicações. Atualize a página e tente novamente.");
       } finally {
         setLoading(false);
       }
@@ -255,16 +258,24 @@ function OffersFeed() {
           <Users size={48} />
 
           <h2>
-            {activeTab === "following"
-              ? "Você ainda não segue nenhuma loja com publicações."
-              : "Nenhuma oferta publicada no feed ainda."}
+            {loadError
+              ? "O feed não pôde ser carregado."
+              : activeTab === "following"
+                ? "Você ainda não segue nenhuma loja com publicações."
+                : "Nenhuma oferta publicada no feed ainda."}
           </h2>
 
           <p>
-            {activeTab === "following"
+            {loadError || (activeTab === "following"
               ? 'Volte para "Para você" e siga as lojas que mais interessam.'
-              : "Volte em breve para conferir as novidades."}
+              : "Volte em breve para conferir as novidades.")}
           </p>
+
+          {loadError && (
+            <button type="button" onClick={() => window.location.reload()}>
+              Tentar novamente
+            </button>
+          )}
 
           {activeTab === "following" && (
             <button
